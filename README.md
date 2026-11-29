@@ -1,7 +1,7 @@
-# MediBook-T | Clinic Appointment System
+# MediBook-19 | Clinic Appointment System
 
 ## About the Project
-MediBook-T is a clinic appointment system built using a Service-Oriented Architecture (SOA). It separates the system into independent services to manage clinic operations, such as doctors, schedules, and appointments.
+MediBook-9 is a clinic appointment system built using a Service-Oriented Architecture (SOA). It separates the system into independent services to manage clinic operations, such as doctors, schedules, and appointments.
 
 ## Team Members & Responsibilities
 
