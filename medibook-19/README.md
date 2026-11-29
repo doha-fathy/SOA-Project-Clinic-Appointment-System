@@ -13,14 +13,6 @@ MediBook-9 is a clinic appointment system built using a Service-Oriented Archite
 | [Member 4] | [ID] | [Service / responsibility] |
 | [Member 5] | [ID] | [Service / responsibility] |
 
-## Services Overview
-
-| Service | Main Responsibility |
-|---|---|
-| Doctor & Schedule Service | Manages doctors and their available appointment slots. |
-| Appointment Service | Handles appointment booking and related operations. |
-| [Service Name] | [Short responsibility] |
-| [Service Name] | [Short responsibility] |
 
 ## Technologies
 - Python
