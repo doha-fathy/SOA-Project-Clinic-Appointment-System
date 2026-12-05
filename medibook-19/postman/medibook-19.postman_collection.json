@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "b0eacac5-ec27-42fb-8e6e-11dd4254f9d6",
+    "_postman_id": "08edc5ff-774c-460f-b6a9-c9374d550665",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "54242566",
-    "_collection_link": "https://go.postman.co/collection/54242566-b0eacac5-ec27-42fb-8e6e-11dd4254f9d6?source=collection_link"
+    "_exporter_id": "56320171",
+    "_collection_link": "https://go.postman.co/collection/56320171-08edc5ff-774c-460f-b6a9-c9374d550665?source=collection_link"
   },
   "item": [
     {
@@ -75,7 +75,7 @@
               },
               "status": "CREATED",
               "code": 201,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -168,7 +168,7 @@
               },
               "status": "CONFLICT",
               "code": 409,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -261,7 +261,7 @@
               },
               "status": "BAD REQUEST",
               "code": 400,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -354,7 +354,7 @@
               },
               "status": "BAD REQUEST",
               "code": 400,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -447,7 +447,7 @@
               },
               "status": "BAD REQUEST",
               "code": 400,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -540,7 +540,7 @@
               },
               "status": "BAD REQUEST",
               "code": 400,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -633,7 +633,7 @@
               },
               "status": "CREATED",
               "code": 201,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -726,7 +726,7 @@
               },
               "status": "SERVICE UNAVAILABLE",
               "code": 503,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -819,7 +819,7 @@
               },
               "status": "OK",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -912,7 +912,7 @@
               },
               "status": "BAD REQUEST",
               "code": 400,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1005,7 +1005,7 @@
               },
               "status": "UNAUTHORIZED",
               "code": 401,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1098,7 +1098,7 @@
               },
               "status": "UNAUTHORIZED",
               "code": 401,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1191,7 +1191,7 @@
               },
               "status": "SERVICE UNAVAILABLE",
               "code": 503,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1259,15 +1259,6 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
                 "url": {
                   "raw": "http://127.0.0.1:5004/api/patients/login",
                   "protocol": "http",
@@ -1287,7 +1278,7 @@
               },
               "status": "METHOD NOT ALLOWED",
               "code": 405,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1352,15 +1343,6 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
                 "url": {
                   "raw": "http://127.0.0.1:5004/api/patients/logi",
                   "protocol": "http",
@@ -1380,7 +1362,7 @@
               },
               "status": "NOT FOUND",
               "code": 404,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1443,10 +1425,6 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}"
-                },
                 "url": {
                   "raw": "http://127.0.0.1:5004/api/patients/4",
                   "protocol": "http",
@@ -1466,7 +1444,7 @@
               },
               "status": "OK",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1541,7 +1519,7 @@
               },
               "status": "NOT FOUND",
               "code": 404,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1618,7 +1596,7 @@
               },
               "status": "OK",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1695,7 +1673,7 @@
               },
               "status": "NOT FOUND",
               "code": 404,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -1766,7 +1744,7 @@
               },
               "status": "OK",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -2025,6 +2003,30 @@
               "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "appointment",
+      "item": [
+        {
+          "name": "Appointment_Health",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5001/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
