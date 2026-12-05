@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "08edc5ff-774c-460f-b6a9-c9374d550665",
+    "_postman_id": "9ec16889-1bb5-4017-add4-05a4be3b4daa",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "56320171",
-    "_collection_link": "https://go.postman.co/collection/56320171-08edc5ff-774c-460f-b6a9-c9374d550665?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/56320171-9ec16889-1bb5-4017-add4-05a4be3b4daa?source=collection_link"
   },
   "item": [
     {
@@ -2012,6 +2012,71 @@
         {
           "name": "Appointment_Health",
           "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5001/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Appointment_Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 19:55:25 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"appointment\",\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Health_InvalidError",
+          "request": {
             "method": "POST",
             "header": [],
             "url": {
@@ -2026,7 +2091,53 @@
               ]
             }
           },
-          "response": []
+          "response": [
+            {
+              "name": "Health_InvalidError",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "METHOD NOT ALLOWED",
+              "code": 405,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 19:58:10 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "99"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
+            }
+          ]
         }
       ]
     }
