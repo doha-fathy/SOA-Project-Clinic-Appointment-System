@@ -1,17 +1,17 @@
 # Database Configuration
 DB_CONFIG = {
     "host": "localhost",
-    "user": "root",
-    "password": "",
+    "user": "clinic_user",
+    "password": "123456",
     "database": "clinic_system",
     "port": 3306
 }
 
 # Team Configuration
-TEAM_NUMBER = 19
-CLINIC_NAME = f"MediBook-{TEAM_NUMBER}"
-BOOKING_FEE = 20 + TEAM_NUMBER
-LOYALTY_THRESHOLD = 3 + (TEAM_NUMBER % 3)
+T = 19
+CLINIC_NAME = f"MediBook-{T}"
+BOOKING_FEE = 20 + T
+LOYALTY_THRESHOLD = 3 + (T % 3)
 
 # Doctor Service Configuration
 SERVICE_PORT = 5002
