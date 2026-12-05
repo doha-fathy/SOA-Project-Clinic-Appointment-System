@@ -2119,7 +2119,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Sat, 05 Dec 2026 19:58:10 GMT"
+                  "value": "Sat, 05 Dec 2026 20:35:28 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -2127,7 +2127,7 @@
                 },
                 {
                   "key": "Content-Length",
-                  "value": "99"
+                  "value": "101"
                 },
                 {
                   "key": "Connection",
@@ -2135,7 +2135,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
+              "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
             }
           ]
         }
