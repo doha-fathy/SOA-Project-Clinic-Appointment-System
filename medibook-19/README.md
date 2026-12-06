@@ -5,14 +5,14 @@ MediBook-9 is a clinic appointment system built using a Service-Oriented Archite
 
 ## Team Members & Responsibilities
 
-| Team Member | University ID | Responsibility / Service |
-|---|---|---|
-| Doha Fathy Refaey Khodary | 20230197 | Doctor & Schedule Service |
-| [Member 2] | [ID] | [Service / responsibility] |
-| [Member 3] | [ID] | [Service / responsibility] |
-| [Member 4] | [ID] | [Service / responsibility] |
-| [Member 5] | [ID] | [Service / responsibility] |
-
+| Team Member                | University ID | Responsibility / Service  |
+|----------------------------|---------------|---------------------------|
+| Doha Fathy Refaey Khodary  | 20230197      | Doctor & Schedule Service |
+| Raneem Tamer Ahmed         | 20230139      | Billing Service           |
+| Mariam Abdelrahman Youssef | 20230394      | Appointment Service       |
+| Hamdy Mohamed Hamdy        | 20230126      | Patient Service           |
+| Abdulla Ahmed Abdulla      | 20230224      | Notification Service      |
+| Malak Hussein Mohammed     | 20230415      | JSP                        |
 
 ## Technologies
 - Python
