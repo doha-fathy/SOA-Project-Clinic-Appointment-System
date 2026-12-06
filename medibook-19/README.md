@@ -1,7 +1,7 @@
 # MediBook-19 | Clinic Appointment System
 
 ## About the Project
-MediBook-9 is a clinic appointment system built using a Service-Oriented Architecture (SOA). It separates the system into independent services to manage clinic operations, such as doctors, schedules, and appointments.
+MediBook-19 is a clinic appointment system built using a Service-Oriented Architecture (SOA). It separates the system into independent services to manage clinic operations, such as doctors, schedules, and appointments.
 
 ## Team Members & Responsibilities
 
@@ -52,4 +52,4 @@ python app.py
 Make sure MySQL is running and the database settings in `config.py` are configured correctly.
 
 ---
-*This project is developed as an academic team project.*
+
