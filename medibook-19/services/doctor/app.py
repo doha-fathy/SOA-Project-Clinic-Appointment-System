@@ -17,6 +17,24 @@ def error_response(status, code, message):
         }
     }), status
 
+@app.errorhandler(404)
+def handle_not_found(e):
+    return error_response(404, "NOT_FOUND", "The requested resource or endpoint was not found")
+
+
+@app.errorhandler(405)
+def handle_method_not_allowed(e):
+    return error_response(405, "METHOD_NOT_ALLOWED", "HTTP method not allowed for this endpoint")
+
+@app.errorhandler(500)
+def handle_internal_server_error(e):
+    return error_response( 500,"INTERNAL_SERVER_ERROR","An unexpected internal server error occurred")
+
+def parse_positive_int(raw_id):
+    """Validate that a path ID is a positive integer (> 0)."""
+    if not raw_id.isdigit() or int(raw_id) <= 0:
+        return None
+    return int(raw_id)
 
 def format_doctor_to_json(doctor):
     return {
@@ -84,8 +102,13 @@ def get_doctors():
 
 
 # ------------ 2. GET One Doctor ------------
-@app.route("/api/doctors/<int:doctor_id>", methods=["GET"])
+@app.route("/api/doctors/<doctor_id>", methods=["GET"])
 def get_doctor(doctor_id):
+    
+    doc_id = parse_positive_int(doctor_id)
+    if doc_id is None:
+        return error_response(400, "VALIDATION_ERROR", "doctor_id must be a positive integer")
+    
     connection = None
     cursor = None
 
@@ -93,7 +116,7 @@ def get_doctor(doctor_id):
         connection = get_connection()
         cursor = connection.cursor(dictionary=True)
 
-        cursor.execute( "SELECT * FROM doctors WHERE doctor_id = %s",(doctor_id,))
+        cursor.execute( "SELECT * FROM doctors WHERE doctor_id = %s",(doc_id,))
         doctor = cursor.fetchone()
 
         if doctor is None:
@@ -110,8 +133,12 @@ def get_doctor(doctor_id):
 
 
 # ------------ 3. GET Available Doctor Slots ------------
-@app.route("/api/doctors/<int:doctor_id>/slots", methods=["GET"])
+@app.route("/api/doctors/<doctor_id>/slots", methods=["GET"])
 def get_doctor_slots(doctor_id):
+    doc_id = parse_positive_int(doctor_id)
+    if doc_id is None:
+        return error_response(400, "VALIDATION_ERROR", "doctor_id must be a positive integer")
+    
     connection = None
     cursor = None
 
@@ -127,14 +154,14 @@ def get_doctor_slots(doctor_id):
                 raise ValueError
 
         except ValueError:
-            return error_response(400, "INVALID_DATE","Date must be in YYYY-MM-DD format")
+            return error_response(400, "VALIDATION_ERROR", "Date must be in YYYY-MM-DD format")
 
     try:
         connection = get_connection()
         cursor = connection.cursor(dictionary=True)
 
         # Check if doctor exists
-        cursor.execute("SELECT doctor_id FROM doctors WHERE doctor_id = %s", (doctor_id,))
+        cursor.execute("SELECT doctor_id FROM doctors WHERE doctor_id = %s", (doc_id,))
         doctor = cursor.fetchone()
 
         if doctor is None:
@@ -143,11 +170,11 @@ def get_doctor_slots(doctor_id):
         # Get available slots only
         if slot_date:
             cursor.execute("""SELECT * FROM slots WHERE doctor_id = %s AND status = 'AVAILABLE' AND slot_date = %s
-                   ORDER BY slot_date, start_time""",(doctor_id, slot_date)
+                   ORDER BY slot_date, start_time""",(doc_id, slot_date)
                    )
         else:
             cursor.execute("""SELECT * FROM slots WHERE doctor_id = %s AND status = 'AVAILABLE' 
-                           ORDER BY slot_date, start_time""",(doctor_id,))
+                           ORDER BY slot_date, start_time""",(doc_id,))
 
         slots = cursor.fetchall()
         result = [format_slot(slot) for slot in slots]
@@ -162,8 +189,11 @@ def get_doctor_slots(doctor_id):
 
 
 # ------------ 4. GET One Slot ------------
-@app.route("/api/slots/<int:slot_id>", methods=["GET"])
+@app.route("/api/slots/<slot_id>", methods=["GET"])
 def get_slot(slot_id):
+    s_id = parse_positive_int(slot_id)
+    if s_id is None:
+        return error_response(400, "VALIDATION_ERROR", "slot_id must be a positive integer")
     connection = None
     cursor = None
 
@@ -171,7 +201,7 @@ def get_slot(slot_id):
         connection = get_connection()
         cursor = connection.cursor(dictionary=True)
 
-        cursor.execute("SELECT * FROM slots WHERE slot_id = %s",(slot_id,))
+        cursor.execute("SELECT * FROM slots WHERE slot_id = %s",(s_id,))
         slot = cursor.fetchone()
 
         if slot is None:
@@ -187,8 +217,11 @@ def get_slot(slot_id):
 
 
 # ------------ 5. Reserve Slot ------------
-@app.route("/api/slots/<int:slot_id>/reserve", methods=["PUT"])
+@app.route("/api/slots/<slot_id>/reserve", methods=["PUT"])
 def reserve_slot(slot_id):
+    s_id = parse_positive_int(slot_id)
+    if s_id is None:
+        return error_response(400, "VALIDATION_ERROR", "slot_id must be a positive integer")
     connection = None
     cursor = None
 
@@ -197,23 +230,23 @@ def reserve_slot(slot_id):
         cursor = connection.cursor(dictionary=True)
 
         # Atomic update to avoid double booking
-        cursor.execute("UPDATE slots SET status = 'BOOKED'WHERE slot_id = %s AND status = 'AVAILABLE'", (slot_id,) )
+        cursor.execute("UPDATE slots SET status = 'BOOKED' WHERE slot_id = %s AND status = 'AVAILABLE'", (s_id,) )
 
         if cursor.rowcount == 0:
-            cursor.execute("SELECT status FROM slots WHERE slot_id = %s",(slot_id,) )
+            cursor.execute("SELECT status FROM slots WHERE slot_id = %s",(s_id,) )
             slot = cursor.fetchone()
             connection.rollback()
 
             if slot is None:
                 return error_response(404, "NOT_FOUND", "Slot not found")
 
-            return error_response(409, "SLOT_NOT_AVAILABLE", f"Slot {slot_id} is already booked")
+            return error_response(409, "SLOT_NOT_AVAILABLE", f"Slot {s_id} is already booked")
 
         connection.commit()
 
         return jsonify({
             "message": "Slot reserved successfully",
-            "slot_id": slot_id,
+            "slot_id": s_id,
             "status": "BOOKED"
         }), 200
 
@@ -228,8 +261,12 @@ def reserve_slot(slot_id):
 
 
 # ------------ 6. Release Slot ------------
-@app.route("/api/slots/<int:slot_id>/release", methods=["PUT"])
+@app.route("/api/slots/<slot_id>/release", methods=["PUT"])
 def release_slot(slot_id):
+    s_id = parse_positive_int(slot_id)
+    if s_id is None:
+        return error_response(400, "VALIDATION_ERROR", "slot_id must be a positive integer")
+    
     connection = None
     cursor = None
 
@@ -241,11 +278,11 @@ def release_slot(slot_id):
             """UPDATE slots
                SET status = 'AVAILABLE'
                WHERE slot_id = %s AND status = 'BOOKED'""",
-            (slot_id,)
+            (s_id,)
         )
 
         if cursor.rowcount == 0:
-            cursor.execute("SELECT status FROM slots WHERE slot_id = %s",(slot_id,))
+            cursor.execute("SELECT status FROM slots WHERE slot_id = %s",(s_id,))
             slot = cursor.fetchone()
             connection.rollback()
 
@@ -258,7 +295,7 @@ def release_slot(slot_id):
 
         return jsonify({
             "message": "Slot released successfully",
-            "slot_id": slot_id,
+            "slot_id": s_id,
             "status": "AVAILABLE"
         }), 200
 
@@ -276,10 +313,9 @@ def release_slot(slot_id):
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({
-        "service": "Doctor & Schedule Service",
+        "service": "doctor",
         "status": "UP"
     }), 200
-
-
+    
 if __name__ == "__main__":
     app.run( host="0.0.0.0",port=SERVICE_PORT,debug=False )
