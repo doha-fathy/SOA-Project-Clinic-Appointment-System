@@ -1,0 +1,4091 @@
+{
+  "info": {
+    "_postman_id": "2f2a75b4-b3fb-49a7-9e7b-14f5fe7cabde",
+    "name": "medibook-19",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57222074",
+    "_collection_link": "https://go.postman.co/collection/57222074-2f2a75b4-b3fb-49a7-9e7b-14f5fe7cabde?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "patient",
+      "item": [
+        {
+          "name": "register_success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 14:50:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "138"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"ahmed@gmail.com\",\n    \"insurance_plan_code\": \"GOLD\",\n    \"name\": \"Ahmed Mohamed\",\n    \"patient_id\": 2,\n    \"phone\": \"01012345678\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_duplicate_email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_duplicate_email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "CONFLICT",
+              "code": 409,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 14:55:37 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "74"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"EMAIL_EXISTS\",\n        \"message\": \"Email is already registered\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_missing_field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_missing_field",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 14:57:02 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "93"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"MISSING_FIELDS\",\n        \"message\": \"Name, email, phone and password are required\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_invalid_phone",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"0101234567\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_invalid_phone",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"0101234567\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 14:58:10 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "94"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_PHONE\",\n        \"message\": \"Phone must contain 11 digits and start with 01\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_invalid_email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmedgmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_invalid_email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmedgmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 14:58:58 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "69"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_EMAIL\",\n        \"message\": \"Invalid email address\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_invalid_plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOL\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_invalid_plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOL\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 14:59:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "86"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_INSURANCE_PLAN\",\n        \"message\": \"Insurance plan does not exist\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_success_no_plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Hamdy Mohamed\",\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_success_no_plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Hamdy Mohamed\",\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 15:00:51 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "136"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"Hamdy@gmail.com\",\n    \"insurance_plan_code\": null,\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4,\n    \"phone\": \"01012345678\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "register_billing_down",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "register_billing_down",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "SERVICE UNAVAILABLE",
+              "code": 503,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 15:02:03 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "90"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"SERVICE_UNAVAILABLE\",\n        \"message\": \"Could not connect to Billing Service\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "login_success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login_success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:01:46 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4\n}"
+            }
+          ]
+        },
+        {
+          "name": "login_invalid_email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"Hamdygmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login_invalid_email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"Hamdygmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:07:53 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "72"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"VALIDATION_ERROR\",\n        \"message\": \"Invalid email address\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "login_wrong_password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123457\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login_wrong_password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123457\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "UNAUTHORIZED",
+              "code": 401,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:08:49 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "79"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_CREDENTIALS\",\n        \"message\": \"Invalid email or password\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "login_not_found_email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login_not_found_email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "UNAUTHORIZED",
+              "code": 401,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:10:47 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "79"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_CREDENTIALS\",\n        \"message\": \"Invalid email or password\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "database_down",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "database_down",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "SERVICE UNAVAILABLE",
+              "code": 503,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:19:50 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "80"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"SERVICE_UNAVAILABLE\",\n        \"message\": \"Database connection failed\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "invalid_method",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "invalid_method",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "METHOD NOT ALLOWED",
+              "code": 405,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:43:43 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "101"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"METHOD_NOT_ALLOWED\",\n        \"message\": \"The HTTP method is not allowed for this endpoint\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "endpoint_not_found",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/logi",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "logi"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "endpoint_not_found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/logi",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "logi"
+                  ]
+                }
+              },
+              "status": "NOT FOUND",
+              "code": 404,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:45:07 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "80"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"The requested endpoint was not found\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "patient_found",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/4",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "patient_found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/4",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "4"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:53:33 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "136"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"Hamdy@gmail.com\",\n    \"insurance_plan_code\": null,\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4,\n    \"phone\": \"01012345678\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "patient_not_found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "patient_not_found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/3",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "3"
+                  ]
+                }
+              },
+              "status": "NOT FOUND",
+              "code": 404,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 17:55:23 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Patient not found\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "visit_for_found_patient",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/4/visits",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "4",
+                "visits"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "visit_for_found_patient",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/4/visits",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "4",
+                    "visits"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 18:01:46 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "65"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Patient visits updated successfully\",\n    \"patient_id\": 4\n}"
+            }
+          ]
+        },
+        {
+          "name": "visit_for_not_found",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5004/api/patients/3/visits",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "api",
+                "patients",
+                "3",
+                "visits"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "visit_for_not_found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/3/visits",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "3",
+                    "visits"
+                  ]
+                }
+              },
+              "status": "NOT FOUND",
+              "code": 404,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 18:02:30 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Patient not found\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "health_up",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5004/health",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5004",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "health_up",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/health",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.14.5"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 18:04:40 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "44"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"service\": \"Patient Service\",\n    \"status\": \"UP\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notification",
+      "item": [
+        {
+          "name": "Notification - Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5005/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5005",
+              "path": [
+                "health"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": [
+            {
+              "name": "Notification - Health Check",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5005/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 18:56:01 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "41"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"notification\",\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5005/not-exist",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5005",
+              "path": [
+                "not-exist"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5005/not-exist",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "not-exist"
+                  ]
+                }
+              },
+              "status": "NOT FOUND",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 18:58:37 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "164"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Method Not Allowed",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5005/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5005",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Method Not Allowed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5005/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "METHOD NOT ALLOWED",
+              "code": 405,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 18:59:20 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "101"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "appointment",
+      "item": [
+        {
+          "name": "Appointment_Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5001/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Appointment_Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 19:55:25 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"appointment\",\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Health_InvalidError",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5001/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Health_InvalidError",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "METHOD NOT ALLOWED",
+              "code": 405,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 20:35:28 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "101"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "doctor",
+      "item": [
+        {
+          "name": "Endpoint: /health",
+          "item": [
+            {
+              "name": "Doctor Service Health",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Doctor Service Health",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/health",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "health"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:05:19 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "35"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"service\": \"doctor\",\n  \"status\": \"UP\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Health Check - Wrong Method",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Health Check - Wrong Method",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/health",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "health"
+                      ]
+                    }
+                  },
+                  "status": "METHOD NOT ALLOWED",
+                  "code": 405,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 23:49:55 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "94"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"HTTP method not allowed for this endpoint\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Health Check - Wrong Path",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "health"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Health Check - Wrong Path",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/health",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "health"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 23:51:59 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "92"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"The requested resource or endpoint was not found\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Endpoint: /api/doctors",
+          "item": [
+            {
+              "name": "Get All Doctors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get All Doctors",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:06:07 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "522"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"consultation_fee\": 600,\n    \"doctor_id\": 1,\n    \"name\": \"Dr. Mona Khaled\",\n    \"room\": \"A-101\",\n    \"specialty\": \"Cardiology\"\n  },\n  {\n    \"consultation_fee\": 350,\n    \"doctor_id\": 2,\n    \"name\": \"Dr. Hany Fawzy\",\n    \"room\": \"A-102\",\n    \"specialty\": \"ENT\"\n  },\n  {\n    \"consultation_fee\": 400,\n    \"doctor_id\": 3,\n    \"name\": \"Dr. Salma Adel\",\n    \"room\": \"B-201\",\n    \"specialty\": \"Dermatology\"\n  },\n  {\n    \"consultation_fee\": 300,\n    \"doctor_id\": 4,\n    \"name\": \"Dr. Omar Nabil\",\n    \"room\": \"B-202\",\n    \"specialty\": \"Pediatrics\"\n  },\n  {\n    \"consultation_fee\": 250,\n    \"doctor_id\": 5,\n    \"name\": \"Dr. Laila Samir\",\n    \"room\": \"C-301\",\n    \"specialty\": \"Dentistry\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "Get Doctors By Specialty =ENT",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors?specialty=ENT",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors"
+                  ],
+                  "query": [
+                    {
+                      "key": "specialty",
+                      "value": "ENT"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Doctors By Specialty =ENT",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors?specialty=ENT",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors"
+                      ],
+                      "query": [
+                        {
+                          "key": "specialty",
+                          "value": "ENT"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:06:25 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "100"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"consultation_fee\": 350,\n    \"doctor_id\": 2,\n    \"name\": \"Dr. Hany Fawzy\",\n    \"room\": \"A-102\",\n    \"specialty\": \"ENT\"\n  }\n]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Endpoint: /api/doctors/{doctor_id}",
+          "item": [
+            {
+              "name": "Get Doctor 1",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Doctor 1",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:07:21 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "106"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"consultation_fee\": 600,\n  \"doctor_id\": 1,\n  \"name\": \"Dr. Mona Khaled\",\n  \"room\": \"A-101\",\n  \"specialty\": \"Cardiology\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Doctor 2",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "2"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Doctor 2",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/2",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "2"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:07:44 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "98"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"consultation_fee\": 350,\n  \"doctor_id\": 2,\n  \"name\": \"Dr. Hany Fawzy\",\n  \"room\": \"A-102\",\n  \"specialty\": \"ENT\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Nonexistent Doctor",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "9999"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Nonexistent Doctor",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/9999",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "9999"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:07:59 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Doctor not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Doctor with Invalid ID (Non-Numeric)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/abc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "abc"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Doctor with Invalid ID (Non-Numeric)",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/abc",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "abc"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:08:46 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "87"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"doctor_id must be a positive integer\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Doctor with Negative ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/-1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "-1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Doctor with Negative ID",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/-1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "-1"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:09:02 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "87"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"doctor_id must be a positive integer\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Endpoint: /api/doctors/{doctor_id}/slots",
+          "item": [
+            {
+              "name": "A- Get All Available Slots for doctor1",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/1/slots",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "1",
+                    "slots"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "A- Get All Available Slots for doctor1",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/1/slots",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "1",
+                        "slots"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:09:28 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "287"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"doctor_id\": 1,\n    \"slot_date\": \"2026-12-27\",\n    \"slot_id\": 3,\n    \"start_time\": \"10:30\",\n    \"status\": \"AVAILABLE\"\n  },\n  {\n    \"doctor_id\": 1,\n    \"slot_date\": \"2026-12-28\",\n    \"slot_id\": 2,\n    \"start_time\": \"11:00\",\n    \"status\": \"AVAILABLE\"\n  },\n  {\n    \"doctor_id\": 1,\n    \"slot_date\": \"2026-12-28\",\n    \"slot_id\": 1,\n    \"start_time\": \"11:30\",\n    \"status\": \"AVAILABLE\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "A-Get Slots Nonexistent Doctor",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/9999/slots",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "9999",
+                    "slots"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "A-Get Slots Nonexistent Doctor",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/9999/slots",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "9999",
+                        "slots"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:19:05 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Doctor not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "B- Get Slots Dec 27 for doctor1",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/1/slots?date=2026-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "1",
+                    "slots"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "B- Get Slots Dec 27 for doctor1",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/1/slots?date=2026-12-27",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "1",
+                        "slots"
+                      ],
+                      "query": [
+                        {
+                          "key": "date",
+                          "value": "2026-12-27"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:19:28 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "97"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"doctor_id\": 1,\n    \"slot_date\": \"2026-12-27\",\n    \"slot_id\": 3,\n    \"start_time\": \"10:30\",\n    \"status\": \"AVAILABLE\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "Invalid Date Format",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/doctors/1/slots?date=27-12-2026",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "1",
+                    "slots"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "27-12-2026"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Invalid Date Format",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/doctors/1/slots?date=27-12-2026",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "doctors",
+                        "1",
+                        "slots"
+                      ],
+                      "query": [
+                        {
+                          "key": "date",
+                          "value": "27-12-2026"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 06 Dec 2026 00:06:42 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "84"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Date must be in YYYY-MM-DD format\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Endpoint :/api/slots/{slot_id}",
+          "item": [
+            {
+              "name": "Get Slot - Valid ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Slot - Valid ID",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 06 Dec 2026 00:44:09 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "95"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"doctor_id\": 1,\n  \"slot_date\": \"2026-12-28\",\n  \"slot_id\": 1,\n  \"start_time\": \"11:30\",\n  \"status\": \"AVAILABLE\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Slot - Non-Existing ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "9999"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Slot - Non-Existing ID",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/9999",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "9999"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 06 Dec 2026 00:45:18 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Slot not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Slot - Negative ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/-1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "-1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Get Slot - Negative ID",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/-1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "-1"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 06 Dec 2026 00:48:37 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "85"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"slot_id must be a positive integer\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Endpoint: /api/slots/{slot_id}/release",
+          "item": [
+            {
+              "name": "Release Booked Slot",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/1/release",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1",
+                    "release"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Release Booked Slot",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/1/release",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "1",
+                        "release"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:23:02 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "74"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Slot released successfully\",\n  \"slot_id\": 1,\n  \"status\": \"AVAILABLE\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Release Already Available Slot",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/1/release",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1",
+                    "release"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Release Already Available Slot",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/1/release",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "1",
+                        "release"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:23:27 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "77"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"Slot is not currently booked\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Release Nonexistent Slot",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/9999/release",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "9999",
+                    "release"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Release Nonexistent Slot",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/9999/release",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "9999",
+                        "release"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:23:36 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Slot not found\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Endpoint: /api/slots/{slot_id}/reserve",
+          "item": [
+            {
+              "name": "Reserve Available Slot",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/1/reserve",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1",
+                    "reserve"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Reserve Available Slot",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/1/reserve",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "1",
+                        "reserve"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:22:34 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "71"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Slot reserved successfully\",\n  \"slot_id\": 1,\n  \"status\": \"BOOKED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Reserve Already Booked Slot",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/1/reserve",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1",
+                    "reserve"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Reserve Already Booked Slot",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/1/reserve",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "1",
+                        "reserve"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:22:44 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "77"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SLOT_NOT_AVAILABLE\",\n    \"message\": \"Slot 1 is already booked\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Reserve Nonexistent Slot",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5002/api/slots/9999/reserve",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5002",
+                  "path": [
+                    "api",
+                    "slots",
+                    "9999",
+                    "reserve"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Reserve Nonexistent Slot",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5002/api/slots/9999/reserve",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5002",
+                      "path": [
+                        "api",
+                        "slots",
+                        "9999",
+                        "reserve"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.12.10"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 21:22:53 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Slot not found\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "billing",
+      "item": [
+        {
+          "name": "health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 06 Dec 2026 03:14:29 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "45"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"billing\",\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "plan basic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/api/billing/plans/BASIC",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "plans",
+                "BASIC"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "plan basic",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/plans/BASIC",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "plans",
+                    "BASIC"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 06 Dec 2026 03:15:41 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "111"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"coverage_percent\": 50,\n  \"max_coverage\": 200,\n  \"plan_code\": \"BASIC\",\n  \"plan_name\": \"Basic Health\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "plan not found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/api/billing/plans/XYZ",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "plans",
+                "XYZ"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "plan not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/plans/XYZ",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "plans",
+                    "XYZ"
+                  ]
+                }
+              },
+              "status": "NOT FOUND",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 06 Dec 2026 03:16:37 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "94"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Insurance plan 'XYZ' not found\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "wrong-method",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "wrong-method",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "METHOD NOT ALLOWED",
+              "code": 405,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 06 Dec 2026 03:18:30 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "121"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

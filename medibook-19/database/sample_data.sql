@@ -1,4 +1,5 @@
---Sample data
+USE clinic_system;
+-- Sample data
 INSERT INTO doctors (name, specialty, consultation_fee, room) VALUES
 ('Dr. Mona Khaled', 'Cardiology',  600.00, 'A-101'),
 ('Dr. Hany Fawzy',  'ENT',         

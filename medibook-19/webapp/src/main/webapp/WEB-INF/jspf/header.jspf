@@ -1,0 +1,24 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="en_US"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${clinicName}"/></title>
+  <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="${ctx}/doctors"><c:out value="${clinicName}"/></a>
+  <c:if test="${not empty sessionScope.patient_id}">
+    <nav>
+      <a href="${ctx}/doctors">Doctors</a>
+      <span class="who"><c:out value="${sessionScope.patient_name}"/> &nbsp;
+        <a href="${ctx}/logout">Log out</a></span>
+    </nav>
+  </c:if>
+</header>
+<main class="container">

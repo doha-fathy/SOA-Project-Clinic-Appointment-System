@@ -18,9 +18,9 @@ CREATE TABLE slots (
   status     ENUM('AVAILABLE','BOOKED') NOT NULL DEFAULT 'AVAILABLE',
   FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id),
   UNIQUE (doctor_id, slot_date, start_time)
-);-
+);
 
-- Patient Service
+-- Patient Service
 CREATE TABLE patients (
   patient_id          INT PRIMARY KEY AUTO_INCREMENT,
   name                VARCHAR(100) NOT NULL,
@@ -77,3 +77,9 @@ CREATE TABLE notification_log (
   sent_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+
+CREATE USER 'clinic_user'@'localhost' IDENTIFIED BY 'choose_a_password';
+
+GRANT SELECT, INSERT, UPDATE ON clinic_system.* TO 'clinic_user'@'localhost';
+
+FLUSH PRIVILEGES;
