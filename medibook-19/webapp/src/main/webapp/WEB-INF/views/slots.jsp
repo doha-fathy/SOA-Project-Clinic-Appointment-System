@@ -24,7 +24,7 @@
         <h2 class = "normal"><c:out value="${entry.key}"/></h2>
         <div class="slot-row">
           <c:forEach var="s" items="${entry.value}">
-            <span class="slot"><c:out value="${s.start_time}"/></span>
+            <a class="slot" href="${ctx}/quote?doctor_id=${doctor.doctor_id}&amp;slot_id=${s.slot_id}"><c:out value="${s.start_time}"/></a>
           </c:forEach>
         </div>
       </section>
