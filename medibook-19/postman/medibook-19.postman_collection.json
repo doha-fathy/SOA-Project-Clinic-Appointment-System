@@ -4084,6 +4084,759 @@
               "body": "{\n  \"error\": {\n    \"code\": \"METHOD_NOT_ALLOWED\",\n    \"message\": \"The method is not allowed for the requested URL.\"\n  }\n}"
             }
           ]
+        },
+        {
+          "name": "gold patient",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "gold patient",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 1, \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 20:13:07 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "196"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"doctor_id\": 1,\n  \"insurance_covered\": 432,\n  \"insurance_plan\": \"GOLD\",\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"total\": 147\n}"
+            }
+          ]
+        },
+        {
+          "name": "Basic patient",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 2, \"doctor_id\": 2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Basic patient",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 2, \"doctor_id\": 2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 20:27:44 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "196"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"booking_fee\": 39,\n  \"consultation_fee\": 350,\n  \"doctor_id\": 2,\n  \"insurance_covered\": 175,\n  \"insurance_plan\": \"BASIC\",\n  \"loyalty_discount\": 0,\n  \"patient_id\": 2,\n  \"total\": 214\n}"
+            }
+          ]
+        },
+        {
+          "name": "no plan patient",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 3, \"doctor_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "no plan patient",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 3, \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 20:28:37 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "191"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"doctor_id\": 1,\n  \"insurance_covered\": 0,\n  \"insurance_plan\": null,\n  \"loyalty_discount\": 0,\n  \"patient_id\": 3,\n  \"total\": 639\n}"
+            }
+          ]
+        },
+        {
+          "name": "staff patient",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 4, \"doctor_id\": 3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "staff patient",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 4, \"doctor_id\": 3}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 20:29:40 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "196"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"booking_fee\": 39,\n  \"consultation_fee\": 400,\n  \"doctor_id\": 3,\n  \"insurance_covered\": 300,\n  \"insurance_plan\": \"STAFF\",\n  \"loyalty_discount\": 0,\n  \"patient_id\": 4,\n  \"total\": 139\n}"
+            }
+          ]
+        },
+        {
+          "name": "no doctor qoute",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "no doctor qoute",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "NOT FOUND",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 21:13:13 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "85"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Doctor 9999 not found\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "invoice create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "invoice create",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"appointment_id\": 101, \"patient_id\": 1, \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 21:22:29 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "262"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"doctor_id\": 1,\n  \"insurance_covered\": 432,\n  \"insurance_plan\": \"GOLD\",\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"ISSUED\",\n  \"total\": 147\n}"
+            }
+          ]
+        },
+        {
+          "name": "duplicate invoice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "duplicate invoice",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"appointment_id\": 101, \"patient_id\": 1, \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "CONFLICT",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 21:26:01 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "107"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"INVOICE_EXISTS\",\n    \"message\": \"Appointment 101 already has an invoice\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "cancel invoice",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices/101/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "101",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "cancel invoice",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices/101/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "101",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 21:28:52 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "258"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"created_at\": \"2026-12-13 23:22:29\",\n  \"insurance_covered\": 432,\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"CANCELLED\",\n  \"total\": 147\n}"
+            }
+          ]
+        },
+        {
+          "name": "get invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices/101",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "101"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get invoice",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices/101",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "101"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 21:27:43 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "255"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"created_at\": \"2026-12-13 23:22:29\",\n  \"insurance_covered\": 432,\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"ISSUED\",\n  \"total\": 147\n}"
+            }
+          ]
         }
       ]
     }
