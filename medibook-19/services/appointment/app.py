@@ -221,12 +221,17 @@ def book():
 
 
     # --- 4. reserve the slot ---
-    status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/reserve")
+    try:
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/reserve")
+    except ServiceUnavailableError:
+        release_slot(slot_id)   # the reserve may have succeeded before the timeout
+        raise
     if status == 409:
         return error_response(409, "SLOT_NOT_AVAILABLE", f"Slot {slot_id} is already reserved")
     if status == 404:
         return error_response(404, "NOT_FOUND", f"Slot {slot_id} not found")
     if status != 200:
+        release_slot(slot_id)
         raise ServiceUnavailableError("doctor")
 
     # now slot is booked, any error later will require undoing the booking
@@ -257,7 +262,7 @@ def book():
 
         if status != 201:
             raise ServiceUnavailableError("billing")
-    except:
+    except Exception:
         release_slot(slot_id)
         try:
             set_status(appointment_id, "CANCELLED")
