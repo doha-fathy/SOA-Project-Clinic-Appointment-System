@@ -42,10 +42,10 @@ h3,
 }
 
 .normal{
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 700;
-    line-height: 1.2;
-    font-variant-numeric: lining-nums tabular-nums;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 h1 {
   font-size: 1.9rem;
@@ -405,4 +405,18 @@ tr.total td {
   .filter>div {
     max-width: none;
   }
+}
+
+a.slot:hover {
+  background: #e0d4f3;
+  border-color: var(--brand);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
