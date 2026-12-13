@@ -1,8 +1,8 @@
 # Database Configuration
 DB_CONFIG = {
     "host": "localhost",
-    "user": "root",
-    "password": "",
+    "user": "clinic_user",
+    "password": "123456",
     "database": "clinic_system",
     "port": 3306
 }
@@ -17,9 +17,9 @@ LOYALTY_THRESHOLD = 3 + (TEAM_NUMBER % 3)
 SERVICE_PORT = 5001
 
 SERVICE_URLS = {
-    "doctor": "http://localhost:5002",
-    "billing": "http://localhost:5003",
-    "patient": "http://localhost:5004",
-    "notification": "http://localhost:5005",
+    "doctor": "http://127.0.0.1:5002",
+    "billing": "http://127.0.0.1:5003",
+    "patient": "http://127.0.0.1:5004",
+    "notification": "http://127.0.0.1:5005",
 }
 CALL_TIMEOUT = 3  # seconds, used with requests.get/put/post(..., timeout=CALL_TIMEOUT)

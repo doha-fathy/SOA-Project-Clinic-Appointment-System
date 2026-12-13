@@ -1,8 +1,9 @@
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 import mysql.connector
+import requests
 
-from config import SERVICE_PORT
+from config import SERVICE_PORT, SERVICE_URLS, CALL_TIMEOUT
 from database import get_connection
 
 app = Flask(__name__)
@@ -12,29 +13,300 @@ app = Flask(__name__)
 def error_response(status, code, message):
     return jsonify({"error": {"code": code, "message": message}}), status
 
+class ServiceUnavailableError(Exception):
+    def __init__(self, message):
+        super().__init__(message)
+        self.message = message
+
+@app.errorhandler(ServiceUnavailableError)
+def handle_service_unavailable_error(e):
+    return error_response(503, "SERVICE_UNAVAILABLE", f"{e.message} service is unavailable")
+
+@app.errorhandler(404)
+def handle_not_found(error):
+    return error_response(
+        404,
+        "NOT_FOUND",
+        "The requested endpoint was not found"
+    )
+
+
+@app.errorhandler(405)
+def handle_method_not_allowed(error):
+    return error_response(
+        405,
+        "METHOD_NOT_ALLOWED",
+        "The HTTP method is not allowed for this endpoint"
+    )
+
+
+@app.errorhandler(500)
+def handle_internal_server_error(error):
+    return error_response(
+        500,
+        "INTERNAL_SERVER_ERROR",
+        "An unexpected internal server error occurred"
+    )
+
 
 @app.errorhandler(HTTPException)
 def handle_http_error(e):
-    if e.code == 400:
-        return error_response(400, "VALIDATION_ERROR", e.description)
-    if e.code == 404:
-        return error_response(404, "NOT_FOUND", e.description)
-    if e.code == 405:
-        return error_response(405, "METHOD_NOT_ALLOWED", e.description)
     if e.code and e.code < 500:
         return error_response(e.code, "VALIDATION_ERROR", e.description)
-    return error_response(e.code or 500, "INTERNAL_ERROR", "Unexpected server error")
+    return error_response(e.code or 500, "INTERNAL_ERROR", "An unexpected server error occurred")
 
 
 @app.errorhandler(Exception)
 def handle_unexpected_error(e):
     app.logger.exception("Unexpected error")
-    return error_response(500, "INTERNAL_ERROR", "Unexpected server error")
+    return error_response(503, "SERVICE_UNAVAILABLE", "Database unavailable")
 
 @app.errorhandler(mysql.connector.Error)
 def handle_database_error(e):
     app.logger.exception("Database error")
     return error_response(503, "SERVICE_UNAVAILABLE", "Database unavailable")
+
+#======================= Phase 2 =====================================
+
+# db helper functions
+def fetch_all(sql,params=()):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute(sql, params)
+        return cursor.fetchall()
+    finally:
+        conn.close()
+
+def fetch_one(sql,params=()):
+    rows = fetch_all(sql,params)
+    return rows[0] if rows else None
+
+def format_appointment(row):
+    return{
+        "appointment_id": row["appointment_id"],
+        "patient_id": row["patient_id"],
+        "doctor_id": row["doctor_id"],
+        "slot_id" : row["slot_id"],
+        "reason" : row["reason"],
+        "status" : row["status"],
+    }
+
+def execute(sql, params=()):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(sql, params)
+        conn.commit()
+        return cursor.lastrowid
+    finally:
+        conn.close()
+
+def set_status(appointment_id, status):
+    execute("UPDATE appointments SET status = %s WHERE appointment_id = %s", (status, appointment_id))
+#======================================================
+# calling services
+def call_service(method,service,path, body=None, timeout=CALL_TIMEOUT):
+    url = SERVICE_URLS[service]+path
+    
+    try:
+        response = requests.request(method, url, json=body, timeout=timeout)
+        data = response.json()
+    except (requests.exceptions.RequestException,ValueError):
+        raise ServiceUnavailableError(service)
+    return response.status_code, data
+
+def release_slot(slot_id):
+    try:
+        status,_ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/release")
+        return status == 200
+    except ServiceUnavailableError:
+        app.logger.error(f"Failed to release slot {slot_id} due to service unavailability")
+        return False
+
+
+def send_notification(appointment_id, notification_type):
+    try:
+        status, _ = call_service("POST", "notification", f"/api/notifications/send", {"appointment_id": appointment_id, "type": notification_type})
+    except ServiceUnavailableError:
+        return "FAILED"
+    return "SENT" if status == 201 else "FAILED"
+
+def is_positive_int(val):
+    return isinstance(val, int) and not isinstance(val, bool) and val > 0
+
+
+#======================================================
+# GET /api/appointments/{id}
+#======================================================
+
+@app.route("/api/appointments/<int:appointment_id>", methods=["GET"])
+def get_appointment(appointment_id):
+    row = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if row is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    return jsonify(format_appointment(row)), 200
+
+#======================================================
+# GET /api/appointments?patient_id={patient_id} 
+#======================================================
+@app.route("/api/appointments", methods=["GET"])
+def get_appointments_by_patient():
+    raw_app = request.args.get("patient_id")
+    try:
+        patient_id = int(raw_app)
+    except (ValueError, TypeError):
+        return error_response(400, "VALIDATION_ERROR", "Invalid patient_id parameter")
+
+    if patient_id <= 0:
+        return error_response(400, "VALIDATION_ERROR", "patient_id must be a positive integer")
+
+    # use created_at and appointment_id for ordering to break ties
+    rows = fetch_all(
+        "SELECT * FROM appointments WHERE patient_id = %s ORDER BY created_at DESC, appointment_id DESC",
+        (patient_id,)
+    )
+    return jsonify([format_appointment(row) for row in rows]), 200
+    
+    
+# ======================================================
+# POST /api/appointments/book  
+# ======================================================
+
+@app.route("/api/appointments/book", methods=["POST"])
+def book():
+
+
+    # --- 1. Validate request body ---
+    data = request.get_json(silent=True)
+
+    # valid json body and required fields
+    if not isinstance(data, dict):
+        return error_response(400, "VALIDATION_ERROR", "Invalid JSON body")
+    for field in ["patient_id", "doctor_id", "slot_id"]:
+        if not is_positive_int(data.get(field)):
+            return error_response(400, "VALIDATION_ERROR", f"{field} must be a positive integer")
+        
+    reason = data.get("reason")
+    if not isinstance(reason, str):
+        return error_response(400, "VALIDATION_ERROR", "reason must be a string")
+    if len(reason) > 255:
+        return error_response(400, "VALIDATION_ERROR", "reason must not exceed 255 characters")
+    patient_id , doctor_id,slot_id= data["patient_id"], data["doctor_id"], data["slot_id"]
+
+
+    # --- 2. patient must exist ---
+    status, patient = call_service("GET", "patient", f"/api/patients/{patient_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Patient {patient_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("patient")
+
+
+    # --- 3. slot must exist and belong to doctor_id ---
+    status, slot  = call_service("GET", "doctor", f"/api/slots/{slot_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Slot {slot_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+    if slot.get("doctor_id") != doctor_id:
+        return error_response(400, "VALIDATION_ERROR", f"Slot {slot_id} does not belong to doctor {doctor_id}")
+
+    #fetch doctor name and room
+    status, doctor = call_service("GET", "doctor", f"/api/doctors/{doctor_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Doctor {doctor_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+
+
+    # --- 4. reserve the slot ---
+    status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/reserve")
+    if status == 409:
+        return error_response(409, "SLOT_NOT_AVAILABLE", f"Slot {slot_id} is already reserved")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Slot {slot_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+
+    # now slot is booked, any error later will require undoing the booking
+
+
+    # --- 5. save appointment in the database ---
+    try:
+        appointment_id = execute(
+            "INSERT INTO appointments (patient_id, doctor_id, slot_id, reason, status)"
+            " VALUES (%s, %s, %s, %s, %s)",
+            (patient_id, doctor_id, slot_id, reason, "CONFIRMED")
+        )
+    except mysql.connector.Error as e:
+        # undo slot booking
+        app.logger.error(f"Database error while saving appointment: {e}. Releasing slot {slot_id}.")
+        release_slot(slot_id)
+        raise e
+
+
+    # --- 6. create invoice in billing service ---
+    invoice = None
+    try:
+        status, invoice = call_service("POST", "billing", "/api/billing/invoices", {
+            "appointment_id": appointment_id,
+            "patient_id": patient_id,
+            "doctor_id": doctor_id,
+            })
+
+        if status != 201:
+            raise ServiceUnavailableError("billing")
+    except:
+        release_slot(slot_id)
+        try:
+            set_status(appointment_id, "CANCELLED")
+        except mysql.connector.Error as e:
+            app.logger.error(f"Database error while cancelling appointment {appointment_id}: {e}")
+        return error_response(503, "SERVICE_UNAVAILABLE", "Billing service is unavailable")
+
+
+
+    # --- 7. send notification to patient ---
+    notification = send_notification(appointment_id, "CONFIRMED")
+
+    # --- 8. return appointment details (201) ---
+    return jsonify({
+        "appointment_id": appointment_id,
+        "status" : "CONFIRMED",
+        "doctor": {
+            "doctor_id": doctor.get("doctor_id"),
+            "name": doctor.get("name"),
+            "room": doctor.get("room")
+        },
+        "slot":{
+            "slot_id": slot.get("slot_id"),
+            "slot_date": slot.get("slot_date"),
+            "start_time": slot.get("start_time"),
+
+        },
+        "invoice":{
+            "total":invoice.get("total"),
+            "insurance_covered":invoice.get("insurance_covered"),
+            "booking_fee":invoice.get("booking_fee"),
+        },
+        "notification": notification
+    }), 201
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # ------------ Health Check (phase 1) ------------
