@@ -17,9 +17,9 @@ LOYALTY_THRESHOLD = 3 + (TEAM_NUMBER % 3)
 SERVICE_PORT = 5004
 
 SERVICE_URLS = {
-    "doctor": "http://localhost:5002",
-    "billing": "http://localhost:5003",
-    "appointment": "http://localhost:5001",
-    "notification": "http://localhost:5005",
+    "doctor": "http://127.0.0.1:5002",
+    "billing": "http://127.0.0.1:5003",
+    "appointment": "http://127.0.0.1:5001",
+    "notification": "http://127.0.0.1:5005",
 }
 CALL_TIMEOUT = 3  # seconds, used with requests.get/put/post(..., timeout=CALL_TIMEOUT)

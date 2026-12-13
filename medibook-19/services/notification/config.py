@@ -17,8 +17,8 @@ DB_CONFIG = {
 }
 
 # ===== Other services =====
-APPOINTMENT_URL = "http://localhost:5001"
-DOCTOR_URL = "http://localhost:5002"
-BILLING_URL = "http://localhost:5003"
-PATIENT_URL = "http://localhost:5004"
+APPOINTMENT_URL = "http://127.0.0.1:5001"
+DOCTOR_URL = "http://127.0.0.1:5002"
+BILLING_URL = "http://127.0.0.1:5003"
+PATIENT_URL = "http://127.0.0.1:5004"
 REQUEST_TIMEOUT = 3
