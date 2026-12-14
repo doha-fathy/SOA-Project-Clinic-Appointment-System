@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "6457a56a-194e-4e83-8d3f-8d3dab51d300",
+    "_postman_id": "314b9590-98e1-4d85-b43b-336e6f0ff536",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "56320171",
-    "_collection_link": "https://go.postman.co/collection/56320171-6457a56a-194e-4e83-8d3f-8d3dab51d300?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/56320171-314b9590-98e1-4d85-b43b-336e6f0ff536?source=collection_link"
   },
   "item": [
     {
@@ -2608,15 +2608,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://127.0.0.1:5005/api/notifications?patient_id=1",
               "protocol": "http",
@@ -2645,15 +2636,6 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
                 "url": {
                   "raw": "http://127.0.0.1:5005/api/notifications?patient_id=1",
                   "protocol": "http",
@@ -2711,6 +2693,1315 @@
     {
       "name": "appointment",
       "item": [
+        {
+          "name": "Appointmet_Phase3",
+          "item": [
+            {
+              "name": "CancelAppointment_Success",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CancelAppointment_Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/cancel",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "cancel"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:27:27 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointment_id\": 1,\n  \"doctor_id\": 1,\n  \"notification\": \"SENT\",\n  \"patient_id\": 1,\n  \"reason\": \"checkup-test\",\n  \"slot_id\": 1,\n  \"status\": \"CANCELLED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "CancelAppointment_ApptNotFound404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/999/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "999",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CancelAppointment_ApptNotFound404",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/999/cancel",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "999",
+                        "cancel"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:04:08 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "69"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Appointment 999 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CancelAppointment_Conflict409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CancelAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/cancel",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "cancel"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:33:45 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "121"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"only CONFIRMED appointments can be cancelled (current status: CANCELLED)\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CompleteAppointment_Conflict409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/2/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "2",
+                    "complete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CompleteAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:46:44 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "121"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"only CONFIRMED appointments can be completed (current status: CANCELLED)\"\n  }\n}"
+                },
+                {
+                  "name": "CompleteAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/2/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "2",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:48:12 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "121"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"only CONFIRMED appointments can be completed (current status: COMPLETED)\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CompleteAppointment_Success",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/2/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "2",
+                    "complete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CompleteAppointment_Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/2/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "2",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:47:39 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointment_id\": 2,\n  \"doctor_id\": 1,\n  \"notification\": \"SENT\",\n  \"patient_id\": 1,\n  \"reason\": \"checkup-test\",\n  \"slot_id\": 1,\n  \"status\": \"COMPLETED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "CompleteAppointment_NotFound404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/999/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "999",
+                    "complete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CompleteAppointment_NotFound404",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/999/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "999",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:50:24 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "69"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Appointment 999 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_Success",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:53:50 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointment_id\": 1,\n  \"doctor_id\": 1,\n  \"notification\": \"SENT\",\n  \"patient_id\": 1,\n  \"reason\": \"checkup-test\",\n  \"slot_id\": 2,\n  \"status\": \"CONFIRMED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_ValidationError400",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_ValidationError400",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:55:32 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "97"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"new_slot_id is the same as the current slot id\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_ApptNotFound404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/999/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "999",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_ApptNotFound404",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/999/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "999",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:57:11 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "69"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Appointment 999 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_SlotReserved409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:58:24 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "77"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SLOT_NOT_AVAILABLE\",\n    \"message\": \"Slot 3 is already booked\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_CancelledAppt409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_CancelledAppt409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:59:36 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "119"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"Only CONFIRMED appointments can rescheduled (current status CANCELLED)\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_DifferentDoctor400",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_DifferentDoctor400",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:10:11 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "84"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Slot 5 doesn't belong to doctor 1\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "DoctorAppointmentsByDate_Success",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments?doctor_id=1&date=2026-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "doctor_id",
+                      "value": "1"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "DoctorAppointmentsByDate_Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments?doctor_id=1&date=2026-12-27",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments"
+                      ],
+                      "query": [
+                        {
+                          "key": "doctor_id",
+                          "value": "1"
+                        },
+                        {
+                          "key": "date",
+                          "value": "2026-12-27"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:41:26 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "362"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"appointment_id\": 4,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"patient_name\": \"Ahmed Mohamed\",\n    \"reason\": \"checkup\",\n    \"slot_date\": \"2026-12-27\",\n    \"slot_id\": 4,\n    \"start_time\": \"10:00\",\n    \"status\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"patient_name\": \"Ahmed Mohamed\",\n    \"reason\": \"checkup 2\",\n    \"slot_date\": \"2026-12-27\",\n    \"slot_id\": 3,\n    \"start_time\": \"10:30\",\n    \"status\": \"CONFIRMED\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "DoctorAppointmentsByDate_DocNotFound404",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments?doctor_id=99&date=2026-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "doctor_id",
+                      "value": "99"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "DoctorAppointmentsByDate_DocNotFound404",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:44:50 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "63"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Doctor 99 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "DoctorAppointmentsByDate_InvalidDate400",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments?doctor_id=99&date=26-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "doctor_id",
+                      "value": "99"
+                    },
+                    {
+                      "key": "date",
+                      "value": "26-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "DoctorAppointmentsByDate_InvalidDate400",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments?doctor_id=99&date=26-12-27",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments"
+                      ],
+                      "query": [
+                        {
+                          "key": "doctor_id",
+                          "value": "99"
+                        },
+                        {
+                          "key": "date",
+                          "value": "26-12-27"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:47:30 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"date is required and must be YYYY-MM-DD\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
         {
           "name": "Appointment_Health",
           "request": {
