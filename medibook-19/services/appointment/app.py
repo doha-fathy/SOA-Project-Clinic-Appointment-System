@@ -298,7 +298,130 @@ def book():
         "notification": notification
     }), 201
 
+# ======================================================
+# Phase 3 helper functions
+# ======================================================
+def transition_status(appointment_id, from_status, to_status):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE appointments SET status = %s WHERE appointment_id = %s AND status = %s",
+            (to_status, appointment_id, from_status)
+        )
+        conn.commit()
+        return cursor.rowcount == 1
+    finally:
+        conn.close()
 
+def reserve_slot(slot_id):
+    try:
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/reserve")
+        return status == 200
+    except ServiceUnavailableError:
+        return False
+
+# ======================================================
+# PUT /api/appointments/{id}/cancel 
+# ======================================================
+@app.route("/api/appointments/<int:appointment_id>/cancel", methods = ["PUT"])
+def cancel_appointment(appointment_id):
+    # --- 1. laod + check status ---
+    appt = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if appt is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    if appt["status"] != "CONFIRMED":
+        return error_response(409, "INVALID_STATUS" , f"only CONFIRMED appointments can be cancelled (current status: {appt['status']})")
+    slot_id = appt["slot_id"]
+
+
+    # --- 2.set cancelled  ---
+    if not transition_status(appointment_id, "CONFIRMED", "CANCELLED"):
+        return error_response(409, "INVALID_STATUS" , "Appointment is no longer CONFIRMED")
+
+    
+    # --- 3. release the slot ---
+    try: 
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/release")
+        if status >= 500:
+            raise ServiceUnavailableError("doctor")
+        if status != 200:
+            app.logger.warning(f"Release of slot {slot_id} returned {status} while cancelling {appointment_id}")
+    except ServiceUnavailableError:
+        # if slot release fails undo cancellation and keep status = booked
+        transition_status(appointment_id, "CANCELLED" , "CONFIRMED")
+        raise
+
+
+    # --- 4. cancel invoice ---
+    try:
+        status,_ = call_service("PUT", "billing", f"/api/billing/invoices/{appointment_id}/cancel")
+        if status >= 500:
+            raise ServiceUnavailableError("billing")
+    except ServiceUnavailableError:
+        if reserve_slot(slot_id):
+            transition_status(appointment_id, "CANCELLED", "CONFIRMED")
+        else:
+            app.logger.error(f"Appointment {appointment_id} cancelled but its incoice isn't"
+                             f"cancelled and slot {slot_id} could not be reserved. Fix manually")
+
+            send_notification(appointment_id, "CANCELLED")
+            return jsonify({**format_appointment(
+                fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))),
+                "notification": "SENT"}), 200
+        raise
+
+    # --- 5. notify (if failed it doesn't undo cancellation) ---
+    notification = send_notification(appointment_id, "CANCELLED")
+
+
+    # --- 6. return updates appointment ---
+    updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    return jsonify({**format_appointment(updated), "notification": notification}), 200
+
+
+
+# ======================================================
+# PUT /api/appointments/{id}/complete 
+# ======================================================
+@app.route("/api/appointments/<int:appointment_id>/complete", methods=["PUT"])
+def complete_appoitment(appointment_id):
+    # --- 1. load + check status ---
+    appt = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if appt is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    if appt["status"] != "CONFIRMED":
+        return error_response(409, "INVALID_STATUS" , f"only CONFIRMED appointments can be completed (current status: {appt['status']})")
+    
+    
+    # --- 2. set COMPLETED ---
+    if not transition_status(appointment_id, "CONFIRMED", "COMPLETED"):
+            return error_response(409, "INVALID_STATUS" , "Appointment is no longer CONFIRMED")
+
+    
+    # --- 3. add one completed visit to patient (for loyality discount) ---
+    try:
+        status,_ = call_service("PUT", "patient", f"/api/patients/{appt['patient_id']}/visits")
+        if status >= 500:
+            raise ServiceUnavailableError("patient")
+        if status == 404:
+            transition_status(appointment_id,"COMPLETED","CONFIRMED")
+            return error_response(404, "NOT_FOUND", f"Patient {appt['patient_id']} not found")
+        if status != 200:
+            raise ServiceUnavailableError("patient")
+    except ServiceUnavailableError:
+        # if failed undo change
+        transition_status(appointment_id,"COMPLETED","CONFIRMED")
+        raise
+
+    # --- 4. notify ---
+    notification = send_notification(appointment_id, "COMPLETED")
+
+    # --- 5. return 200 ---
+    updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    return jsonify({**format_appointment(updated), "notification": notification}), 200
+
+    
 
 
 
