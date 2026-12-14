@@ -16,6 +16,8 @@
   <c:if test="${not empty sessionScope.patient_id}">
     <nav>
       <a href="${ctx}/doctors">Doctors</a>
+      <a href="${ctx}/my-appointments">My appointments</a>
+      <a href="${ctx}/doctor-dashboard">Doctor dashboard</a>
       <span class="who"><c:out value="${sessionScope.patient_name}"/> &nbsp;
         <a href="${ctx}/logout">Log out</a></span>
     </nav>

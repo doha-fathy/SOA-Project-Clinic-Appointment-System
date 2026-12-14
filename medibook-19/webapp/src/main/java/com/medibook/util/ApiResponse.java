@@ -33,6 +33,10 @@ public final class ApiResponse {
         return toMapList(data);
     }
 
+    public List<Map<String, Object>> list(String key) {
+        return data instanceof Map ? toMapList(((Map<?, ?>) data).get(key)) : toMapList(data);
+    }
+
     @SuppressWarnings("unchecked")
     public static List<Map<String, Object>> toMapList(Object o) {
         List<Map<String, Object>> out = new ArrayList<>();

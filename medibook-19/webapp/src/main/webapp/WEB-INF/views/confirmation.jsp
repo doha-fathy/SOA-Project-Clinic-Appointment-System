@@ -23,6 +23,7 @@
     </c:otherwise>
   </c:choose>
 
-  <a class="btn" href="${ctx}/doctors">Back to doctors</a>
+  <a class="btn" href="${ctx}/my-appointments">My appointments</a>
+  <a class="btn secondary" href="${ctx}/doctors">Back to doctors</a>
 </section>
 <%@ include file="/WEB-INF/jspf/footer.jspf" %>
