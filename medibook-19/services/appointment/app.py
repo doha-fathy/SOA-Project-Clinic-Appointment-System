@@ -421,19 +421,107 @@ def complete_appoitment(appointment_id):
     updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
     return jsonify({**format_appointment(updated), "notification": notification}), 200
 
-    
+# ======================================================
+# Rescheule endpoint
+# ======================================================
+def move_to_slot(appointment_id, old_slot_id, new_slot_id):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE appointments SET slot_id = %s "
+            "WHERE appointment_id = %s AND status = 'CONFIRMED' AND slot_id = %s",
+            (new_slot_id, appointment_id, old_slot_id)
+        )
+        conn.commit()
+        return cursor.rowcount == 1
+    finally:
+        conn.close()
 
 
 
+# ======================================================
+# PUT /api/appointments/{id}/reschedule
+# ======================================================
+@app.route("/api/appointments/<int:appointment_id>/reschedule", methods=["PUT"])
+def reschedule(appointment_id):
+    # --- 1. validate request body ---
+    data = request.get_json(silent= True)
+    if not isinstance(data, dict):
+        return error_response(400, "VALIDATION_ERROR", "Invalid JSON body")
+    new_slot_id  = data.get("new_slot_id")
+    if not is_positive_int(new_slot_id):
+        return error_response(400, "VALIDATION_ERROR", "new_slot_id must be a positive integer")
+
+
+    # --- 2. load the appointment (must exist with status = CONFIRMED) ---
+    appt = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if appt is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    if appt["status"] != "CONFIRMED":
+        return error_response(409, "INVALID_STATUS", f"Only CONFIRMED appointments can rescheduled (current status {appt['status']})")
+
+    old_slot_id =  appt["slot_id"]
+    if new_slot_id == old_slot_id:
+        return error_response (400, "VALIDATION_ERROR", "new_slot_id is the same as the current slot id")
 
 
 
+    # --- 3. the new slot must exist and belong to the same doctor ---
+    status, new_slot = call_service("GET", "doctor", f"/api/slots/{new_slot_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Slot {new_slot_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+    if new_slot.get("doctor_id") != appt["doctor_id"]:
+        return error_response(400, "VALIDATION_ERROR", f"Slot {new_slot_id} doesn't belong to doctor {appt['doctor_id']}")
 
 
+    # --- 4. reserve the new slot first ---
+    status, _ = call_service("PUT", "doctor", f"/api/slots/{new_slot_id}/reserve")
+    if status == 409:
+        return error_response(409, "SLOT_NOT_AVAILABLE", f"Slot {new_slot_id} is already booked")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Slot {new_slot_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+
+    # from here the new slot is reserved and any failure must roll back (release slot)
 
 
+    # --- 5. release the old slot (409 means it's already available) ---
+    try:
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{old_slot_id}/release")
+        if status >= 500:
+            raise ServiceUnavailableError("doctor")
+        if status != 200:
+            app.logger.warning(f"Release of old slot {old_slot_id} returned {status}"
+                               f"while rescheduling {appointment_id}")
+    except ServiceUnavailableError:
+        release_slot(new_slot_id) # undo step 4 (reservation)
+        raise
+
+    # --- 6. point the appointment at the new slot (only if it's still CONFIRMED on the old slot) ---
+    try: 
+        moved  =move_to_slot(appointment_id, old_slot_id, new_slot_id)
+
+    # if failed put both slots back as they were
+    except mysql.connector.Error:
+        reserve_slot(old_slot_id)
+        release_slot(new_slot_id)
+        raise
+
+    if not moved: # another cancel/reschedule happened at the same time (release new slot)
+        release_slot(new_slot_id)
+        return error_response(409, "INVALID_STATUS", "Appointment is no longer CONFIRMED on its original slot")
 
 
+    # --- 7. notify patient ---
+    notification = send_notification(appointment_id, "RESCHEDULED")
+
+    # --- 8. return the updates appointment (invoice is the same) ---
+    updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    return jsonify({**format_appointment(updated), "notification": notification}), 200
 
 
 
