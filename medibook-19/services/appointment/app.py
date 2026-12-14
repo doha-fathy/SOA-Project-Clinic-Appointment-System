@@ -5,6 +5,7 @@ import requests
 
 from config import SERVICE_PORT, SERVICE_URLS, CALL_TIMEOUT
 from database import get_connection
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -152,6 +153,9 @@ def get_appointment(appointment_id):
 #======================================================
 @app.route("/api/appointments", methods=["GET"])
 def get_appointments_by_patient():
+    if request.args.get("doctor_id") is not None:      # F1: doctor dashboard
+        return appointments_for_doctor_day()
+    
     raw_app = request.args.get("patient_id")
     try:
         patient_id = int(raw_app)
@@ -522,6 +526,81 @@ def reschedule(appointment_id):
     # --- 8. return the updates appointment (invoice is the same) ---
     updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
     return jsonify({**format_appointment(updated), "notification": notification}), 200
+
+
+# ======================================================
+# F1: GET /api/appointments?doctor_id=1&date=2026-12-27
+# (called from get_appointments_by_patient)
+# ======================================================
+def appointments_for_doctor_day():
+    # --- 1. validate doctor_id and date ---
+    try:
+        doctor_id = int(request.args.get("doctor_id"))
+    except(ValueError, TypeError):
+        return error_response(400,"VALIDATION_ERROR", "Invalid dcotor_id parameter")
+    if doctor_id <= 0:
+        return error_response(400, "VALIDATION_ERROR", "doctor_id must be a positive integer")
+
+    try:
+        day = datetime.strptime(request.args.get("date"), "%Y-%m-%d").date().isoformat()
+    except (ValueError, TypeError):
+        return error_response(400, "VALIDATION_ERROR", "date is required and must be YYYY-MM-DD")
+
+    # --- 2. doctor must exist ---
+    status, _ = call_service("GET", "doctor", f"/api/doctors/{doctor_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Doctor {doctor_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+
+    # --- 3. get doctor's appointments ---
+    rows = fetch_all(
+        "SELECT * FROM appointments WHERE doctor_id = %s ORDER BY appointment_id",
+        (doctor_id,)
+    )
+
+    slot_cache = {}
+    patient_cache = {}
+    result = []
+
+    for row in rows:
+        slot_id = row["slot_id"]
+        if slot_id not in slot_cache:
+            status, slot = call_service("GET", "doctor", f"/api/slots/{slot_id}")
+            if status == 404:
+                slot_cache[slot_id] = None
+            elif status != 200:
+                raise ServiceUnavailableError("doctor")
+            else:
+                slot_cache[slot_id] = slot
+        slot = slot_cache[slot_id]
+
+
+
+
+        # --- 4. keep only appointments whose slot is on the requested date ---
+        if slot is None or slot.get("slot_date") != day:
+            continue
+
+        patient_id = row["patient_id"]
+        if patient_id not in patient_cache:
+            status, patient = call_service("GET", "patient", f"/api/patients/{patient_id}")
+            if status == 200:
+                    patient_cache[patient_id] = patient.get("name")
+            elif status == 404:
+                patient_cache[patient_id] = None
+            else:
+                raise ServiceUnavailableError("patient")
+
+        item = format_appointment(row)
+        item["patient_name"] = patient_cache[patient_id]
+        item["slot_date"] = slot.get("slot_date")
+        item["start_time"] = slot.get("start_time")
+        result.append(item)
+    
+    # --- 5. order by date earliest first ---
+    result.sort(key=lambda a: (a["start_time"], a["appointment_id"]))
+    return jsonify(result), 200
 
 
 
