@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "6457a56a-194e-4e83-8d3f-8d3dab51d300",
+    "_postman_id": "8452b428-8245-472f-a29e-f583a74e6acb",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "56320171",
-    "_collection_link": "https://go.postman.co/collection/56320171-6457a56a-194e-4e83-8d3f-8d3dab51d300?source=collection_link"
+    "_exporter_id": "57222074",
+    "_collection_link": "https://go.postman.co/collection/57222074-8452b428-8245-472f-a29e-f583a74e6acb?source=collection_link"
   },
   "item": [
     {
@@ -2608,15 +2608,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://127.0.0.1:5005/api/notifications?patient_id=1",
               "protocol": "http",
@@ -2645,15 +2636,6 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
                 "url": {
                   "raw": "http://127.0.0.1:5005/api/notifications?patient_id=1",
                   "protocol": "http",
@@ -5751,7 +5733,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
+              "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5759,7 +5741,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5003/api/billing/quote",
+              "raw": "http://localhost:5003/api/billing/invoices",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -5768,7 +5750,7 @@
               "path": [
                 "api",
                 "billing",
-                "quote"
+                "invoices"
               ]
             }
           },
@@ -5780,7 +5762,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"appointment_id\": 101, \"patient_id\": 1, \"doctor_id\": 1}",
+                  "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5811,7 +5793,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Sun, 13 Dec 2026 21:22:29 GMT"
+                  "value": "Mon, 14 Dec 2026 16:13:24 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -5819,7 +5801,7 @@
                 },
                 {
                   "key": "Content-Length",
-                  "value": "262"
+                  "value": "263"
                 },
                 {
                   "key": "Connection",
@@ -5827,7 +5809,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"doctor_id\": 1,\n  \"insurance_covered\": 432,\n  \"insurance_plan\": \"GOLD\",\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"ISSUED\",\n  \"total\": 147\n}"
+              "body": "{\n  \"appointment_id\": 102,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 350,\n  \"doctor_id\": 2,\n  \"insurance_covered\": 175,\n  \"insurance_plan\": \"BASIC\",\n  \"invoice_id\": 52,\n  \"loyalty_discount\": 0,\n  \"patient_id\": 2,\n  \"status\": \"ISSUED\",\n  \"total\": 214\n}"
             }
           ]
         },
@@ -5838,7 +5820,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
+              "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5846,7 +5828,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5003/api/billing/quote",
+              "raw": "http://localhost:5003/api/billing/invoices",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -5855,7 +5837,7 @@
               "path": [
                 "api",
                 "billing",
-                "quote"
+                "invoices"
               ]
             }
           },
@@ -5867,7 +5849,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"appointment_id\": 101, \"patient_id\": 1, \"doctor_id\": 1}",
+                  "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5898,7 +5880,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Sun, 13 Dec 2026 21:26:01 GMT"
+                  "value": "Mon, 14 Dec 2026 16:14:19 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -5914,7 +5896,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"INVOICE_EXISTS\",\n    \"message\": \"Appointment 101 already has an invoice\"\n  }\n}"
+              "body": "{\n  \"error\": {\n    \"code\": \"INVOICE_EXISTS\",\n    \"message\": \"Appointment 102 already has an invoice\"\n  }\n}"
             }
           ]
         },
@@ -6063,6 +6045,28 @@
           ]
         }
       ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
     }
   ]
 }
