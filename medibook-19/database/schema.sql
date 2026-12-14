@@ -78,7 +78,7 @@ CREATE TABLE notification_log (
 );
 
 
-CREATE USER 'clinic_user'@'localhost' IDENTIFIED BY 'choose_a_password';
+CREATE USER 'clinic_user'@'localhost' IDENTIFIED BY '123456';
 
 GRANT SELECT, INSERT, UPDATE ON clinic_system.* TO 'clinic_user'@'localhost';
 
