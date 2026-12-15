@@ -2608,6 +2608,15 @@
           "request": {
             "method": "GET",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "http://127.0.0.1:5005/api/notifications?patient_id=1",
               "protocol": "http",
@@ -2636,6 +2645,15 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
                   "raw": "http://127.0.0.1:5005/api/notifications?patient_id=1",
                   "protocol": "http",
@@ -2668,7 +2686,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Sun, 13 Dec 2026 22:40:58 GMT"
+                  "value": "Tue, 15 Dec 2026 09:00:00 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -2676,7 +2694,7 @@
                 },
                 {
                   "key": "Content-Length",
-                  "value": "528"
+                  "value": "3134"
                 },
                 {
                   "key": "Connection",
@@ -2684,7 +2702,286 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #2 confirmed 2026-12-27 10:00. Pay 159.00 EGP.\",\n    \"notification_id\": 4,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #2 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:00, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 3,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  }\n]"
+              "body": "[\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #4 rescheduled to 2026-12-28 11:00.\",\n    \"notification_id\": 20,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:47:29\",\n    \"type\": \"RESCHEDULED\"\n  },\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #4 rescheduled | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled has been rescheduled to 2026-12-28 at 11:00, room A-101.\",\n    \"notification_id\": 19,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:47:29\",\n    \"type\": \"RESCHEDULED\"\n  },\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #4 confirmed 2026-12-27 10:30. Pay 159.00 EGP.\",\n    \"notification_id\": 18,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:45:38\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #4 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:30, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 17,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:45:38\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #3 completed (2026-12-27 10:00).\",\n    \"notification_id\": 14,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:39:07\",\n    \"type\": \"COMPLETED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #3 completed | Body: Dear Notification Test Patient, thank you for visiting Dr. Mona Khaled on 2026-12-27 at 10:00, room A-101. Your appointment is marked as completed.\",\n    \"notification_id\": 13,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:39:07\",\n    \"type\": \"COMPLETED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #3 confirmed 2026-12-27 10:00. Pay 159.00 EGP.\",\n    \"notification_id\": 12,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:37:17\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #3 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:00, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 11,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:37:17\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #2 cancelled (2026-12-27 10:00).\",\n    \"notification_id\": 8,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:31:19\",\n    \"type\": \"CANCELLED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #2 cancelled | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled on 2026-12-27 at 10:00, room A-101 has been cancelled.\",\n    \"notification_id\": 7,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:31:19\",\n    \"type\": \"CANCELLED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #2 confirmed 2026-12-27 10:00. Pay 159.00 EGP.\",\n    \"notification_id\": 4,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #2 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:00, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 3,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Send Cancelled Success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\": 2,\r\n    \"type\": \"CANCELLED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5005/api/notifications/send",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5005",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Send Cancelled Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\": 2,\r\n    \"type\": \"CANCELLED\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5005/api/notifications/send",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 08:33:52 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "13"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Send Completed Success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\": 3,\r\n    \"type\": \"COMPLETED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5005/api/notifications/send",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5005",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Send Completed Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\": 3,\r\n    \"type\": \"COMPLETED\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5005/api/notifications/send",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 08:41:01 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "13"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Send Rescheduled Success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\": 4,\r\n    \"type\": \"RESCHEDULED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5005/api/notifications/send",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5005",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Send Rescheduled Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\": 4,\r\n    \"type\": \"RESCHEDULED\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5005/api/notifications/send",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 08:49:22 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "13"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": 2\n}"
             }
           ]
         }
