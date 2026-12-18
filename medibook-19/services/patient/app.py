@@ -66,7 +66,7 @@ def register_patient():
 
     if not isinstance(data, dict):
         return error_response(
-            400, "INVALID_JSON", "Request body must be a JSON object"
+            400, "VALIDATION_ERROR", "Request body must be a JSON object"
         )
 
     name = data.get("name")
@@ -78,32 +78,32 @@ def register_patient():
     # Validate required fields
     if not all([name, email, phone, password]):
         return error_response(
-            400, "MISSING_FIELDS", "Name, email, phone and password are required"
+            400, "VALIDATION_ERROR", "Name, email, phone and password are required"
         )
 
     # Validate name
     if not isinstance(name, str) or not name.strip():
-        return error_response(400, "INVALID_NAME", "Name cannot be empty")
+        return error_response(400, "VALIDATION_ERROR", "Name cannot be empty")
 
     name = name.strip()
 
     # Validate email
     if not isinstance(email, str) or "@" not in email:
-        return error_response(400, "INVALID_EMAIL", "Invalid email address")
+        return error_response(400, "VALIDATION_ERROR", "Invalid email address")
 
     email = email.strip()
 
     # Validate phone
     if not isinstance(phone, str) or not re.fullmatch(r"01\d{9}", phone):
         return error_response(
-            400, "INVALID_PHONE",
+            400, "VALIDATION_ERROR",
             "Phone must contain 11 digits and start with 01"
         )
 
     # Validate password
     if not isinstance(password, str) or len(password.strip()) < 6:
         return error_response(
-            400, "INVALID_PASSWORD",
+            400, "VALIDATION_ERROR",
             "Password must be at least 6 characters"
         )
     password = password.strip()
@@ -113,7 +113,7 @@ def register_patient():
 
         if not isinstance(insurance_plan_code, str) or not insurance_plan_code.strip():
             return error_response(
-                400, "INVALID_INSURANCE_PLAN",
+                400, "VALIDATION_ERROR",
                 "Insurance plan code cannot be empty"
             )
 
@@ -127,11 +127,16 @@ def register_patient():
 
             if response.status_code == 404:
                 return error_response(
-                    400, "INVALID_INSURANCE_PLAN",
+                    400, "VALIDATION_ERROR",
                     "Insurance plan does not exist"
                 )
 
             if response.status_code != 200:
+                if response.status_code == 503:
+                    return error_response(
+                        503, "SERVICE_UNAVAILABLE",
+                        "Database connection failed"
+                    )
                 return error_response(
                     503, "SERVICE_UNAVAILABLE",
                     "Billing Service is unavailable"
@@ -232,7 +237,7 @@ def login_patient():
     if not isinstance(password, str) or len(password.strip()) < 6:
         return error_response(
             400, "VALIDATION_ERROR",
-            "Password must be a string"
+            "Password must be a string of at least 6 characters"
         )
 
     email = email.strip()
@@ -380,6 +385,80 @@ def update_patient_visits(patient_id):
 
     finally:
         close_database(cursor, connection)
+
+
+# ------------ 5. Get Patient Appointments ------------
+@app.route("/api/patients/<int:patient_id>/appointments", methods=["GET"])
+def get_patient_appointments(patient_id):
+
+    connection = None
+    cursor = None
+
+    # get the patient profile from our own table
+    try:
+        connection = get_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute(
+            """
+            SELECT patient_id, name, email, phone,
+                   insurance_plan_code, completed_visits
+            FROM patients
+            WHERE patient_id = %s
+            """,
+            (patient_id,)
+        )
+
+        patient = cursor.fetchone()
+
+    except mysql.connector.Error:
+        app.logger.exception("Database connection/query error")
+
+        return error_response(
+            503,
+            "SERVICE_UNAVAILABLE",
+            "Database connection failed"
+        )
+
+    finally:
+        # close the DB before calling another service
+        close_database(cursor, connection)
+
+    if patient is None:
+        return error_response(
+            404,
+            "NOT_FOUND",
+            "Patient not found"
+        )
+
+    # get the patient's appointments from the Appointment Service
+    try:
+        response = requests.get(
+            f"{SERVICE_URLS['appointment']}/api/appointments",
+            params={"patient_id": patient_id},
+            timeout=CALL_TIMEOUT
+        )
+
+        if response.status_code != 200:
+            return error_response(
+                503,
+                "SERVICE_UNAVAILABLE",
+                "Appointment Service is unavailable"
+            )
+
+        appointments = response.json()
+
+    except (requests.RequestException, ValueError):
+        return error_response(
+            503,
+            "SERVICE_UNAVAILABLE",
+            "Could not connect to Appointment Service"
+        )
+
+    # profile + appointments (newest first, as returned by Appointment)
+    patient["appointments"] = appointments
+
+    return jsonify(patient), 200
 
 # ------------ Health Check ------------
 @app.route("/health", methods=["GET"])
