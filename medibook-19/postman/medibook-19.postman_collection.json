@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "f02ed372-9ded-46e8-b66a-0a005a7efb17",
+    "_postman_id": "c4f5e693-4450-481d-b4d6-1709c87b18cd",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "54242566",
-    "_collection_link": "https://go.postman.co/collection/54242566-f02ed372-9ded-46e8-b66a-0a005a7efb17?source=collection_link"
+    "_exporter_id": "56320171",
+    "_collection_link": "https://go.postman.co/collection/56320171-c4f5e693-4450-481d-b4d6-1709c87b18cd?source=collection_link"
   },
   "item": [
     {
@@ -1958,7 +1958,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://127.0.0.1:5004//api/patients/4/appointments",
+                  "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
                   "protocol": "http",
                   "host": [
                     "127",
@@ -1968,7 +1968,6 @@
                   ],
                   "port": "5004",
                   "path": [
-                    "",
                     "api",
                     "patients",
                     "4",
@@ -2085,7 +2084,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://127.0.0.1:5004//api/patients/2/appointments",
+                  "raw": "http://127.0.0.1:5004/api/patients/2/appointments",
                   "protocol": "http",
                   "host": [
                     "127",
@@ -2095,7 +2094,6 @@
                   ],
                   "port": "5004",
                   "path": [
-                    "",
                     "api",
                     "patients",
                     "2",
@@ -2149,7 +2147,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://127.0.0.1:5004//api/patients/4/appointments",
+                  "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
                   "protocol": "http",
                   "host": [
                     "127",
@@ -2159,7 +2157,6 @@
                   ],
                   "port": "5004",
                   "path": [
-                    "",
                     "api",
                     "patients",
                     "4",
@@ -2213,7 +2210,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://127.0.0.1:5004//api/patients/4/appointments",
+                  "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
                   "protocol": "http",
                   "host": [
                     "127",
@@ -2223,7 +2220,6 @@
                   ],
                   "port": "5004",
                   "path": [
-                    "",
                     "api",
                     "patients",
                     "4",
@@ -7764,7 +7760,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5003/api/billing/quote",
+              "raw": "http://localhost:5003/api/billing/invoices",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -7773,7 +7769,7 @@
               "path": [
                 "api",
                 "billing",
-                "quote"
+                "invoices"
               ]
             }
           },
@@ -7851,7 +7847,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5003/api/billing/quote",
+              "raw": "http://localhost:5003/api/billing/invoices",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -7860,7 +7856,7 @@
               "path": [
                 "api",
                 "billing",
-                "quote"
+                "invoices"
               ]
             }
           },
