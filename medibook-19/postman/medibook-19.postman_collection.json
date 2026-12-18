@@ -1,50 +1,21 @@
 {
   "info": {
-    "_postman_id": "8452b428-8245-472f-a29e-f583a74e6acb",
+    "_postman_id": "a526d667-970f-44d2-bf3e-8b68a7c4056a",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "57222074",
-    "_collection_link": "https://go.postman.co/collection/57222074-8452b428-8245-472f-a29e-f583a74e6acb?source=collection_link"
+    "_exporter_id": "54106834",
+    "_collection_link": "https://go.postman.co/collection/54106834-a526d667-970f-44d2-bf3e-8b68a7c4056a?source=collection_link"
   },
   "item": [
     {
       "name": "patient",
       "item": [
         {
-          "name": "register_success",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
-              ]
-            }
-          },
-          "response": [
+          "name": "Endpoint: /api/patients/register",
+          "item": [
             {
               "name": "register_success",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -73,71 +44,71 @@
                   ]
                 }
               },
-              "status": "CREATED",
-              "code": 201,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 14:50:31 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "138"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "CREATED",
+                  "code": 201,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 14:50:31 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "138"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"ahmed@gmail.com\",\n    \"insurance_plan_code\": \"GOLD\",\n    \"name\": \"Ahmed Mohamed\",\n    \"patient_id\": 2,\n    \"phone\": \"01012345678\"\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"ahmed@gmail.com\",\n    \"insurance_plan_code\": \"GOLD\",\n    \"name\": \"Ahmed Mohamed\",\n    \"patient_id\": 2,\n    \"phone\": \"01012345678\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_duplicate_email",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_duplicate_email",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -166,71 +137,71 @@
                   ]
                 }
               },
-              "status": "CONFLICT",
-              "code": 409,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 14:55:37 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "74"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_duplicate_email",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 14:55:37 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "74"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"EMAIL_EXISTS\",\n        \"message\": \"Email is already registered\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"EMAIL_EXISTS\",\n        \"message\": \"Email is already registered\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_missing_field",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_missing_field",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -259,71 +230,71 @@
                   ]
                 }
               },
-              "status": "BAD REQUEST",
-              "code": 400,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 14:57:02 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "93"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_missing_field",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:16:42 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "95"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Name, email, phone and password are required\"\n  }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"MISSING_FIELDS\",\n        \"message\": \"Name, email, phone and password are required\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_invalid_phone",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"0101234567\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_invalid_phone",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -352,71 +323,71 @@
                   ]
                 }
               },
-              "status": "BAD REQUEST",
-              "code": 400,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 14:58:10 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "94"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_invalid_phone",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"0101234567\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:17:35 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "97"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Phone must contain 11 digits and start with 01\"\n  }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_PHONE\",\n        \"message\": \"Phone must contain 11 digits and start with 01\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_invalid_email",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmedgmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_invalid_email",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -445,71 +416,71 @@
                   ]
                 }
               },
-              "status": "BAD REQUEST",
-              "code": 400,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 14:58:58 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "69"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_invalid_email",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmedgmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:18:14 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "72"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Invalid email address\"\n  }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_EMAIL\",\n        \"message\": \"Invalid email address\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_invalid_plan",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOL\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_invalid_plan",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -538,71 +509,71 @@
                   ]
                 }
               },
-              "status": "BAD REQUEST",
-              "code": 400,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 14:59:45 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "86"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_invalid_plan",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOL\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:18:48 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "80"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Insurance plan does not exist\"\n  }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_INSURANCE_PLAN\",\n        \"message\": \"Insurance plan does not exist\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_success_no_plan",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Hamdy Mohamed\",\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_success_no_plan",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -631,71 +602,71 @@
                   ]
                 }
               },
-              "status": "CREATED",
-              "code": 201,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 15:00:51 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "136"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_success_no_plan",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Hamdy Mohamed\",\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "CREATED",
+                  "code": 201,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 15:00:51 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "136"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"Hamdy@gmail.com\",\n    \"insurance_plan_code\": null,\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4,\n    \"phone\": \"01012345678\"\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"Hamdy@gmail.com\",\n    \"insurance_plan_code\": null,\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4,\n    \"phone\": \"01012345678\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "register_billing_down",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/register",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "register"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "register_billing_down",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -724,71 +695,169 @@
                   ]
                 }
               },
-              "status": "SERVICE UNAVAILABLE",
-              "code": 503,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 15:02:03 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "90"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "register_billing_down",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 15:02:03 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"SERVICE_UNAVAILABLE\",\n        \"message\": \"Could not connect to Billing Service\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"SERVICE_UNAVAILABLE\",\n        \"message\": \"Could not connect to Billing Service\"\n    }\n}"
+              ]
+            },
+            {
+              "name": "register_database_down",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/register",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "register_database_down",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"name\": \"Ahmed Mohamed\",\r\n    \"email\": \"ahme@gmail.com\",\r\n    \"phone\": \"01012345678\",\r\n    \"password\": \"123456\",\r\n    \"insurance_plan_code\": \"GOLD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/register",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 18 Dec 2026 00:12:40 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "80"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Database connection failed\"\n  }\n}"
+                }
+              ]
             }
           ]
         },
         {
-          "name": "login_success",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/login",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "login"
-              ]
-            }
-          },
-          "response": [
+          "name": "Endpoint: /api/patients/login",
+          "item": [
             {
               "name": "login_success",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -817,71 +886,71 @@
                   ]
                 }
               },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:01:46 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "40"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "login_success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/login",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:01:46 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "40"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4\n}"
-            }
-          ]
-        },
-        {
-          "name": "login_invalid_email",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"Hamdygmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/login",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "login"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "login_invalid_email",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -910,71 +979,71 @@
                   ]
                 }
               },
-              "status": "BAD REQUEST",
-              "code": 400,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:07:53 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "72"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "login_invalid_email",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"Hamdygmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/login",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:07:53 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "72"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"VALIDATION_ERROR\",\n        \"message\": \"Invalid email address\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"VALIDATION_ERROR\",\n        \"message\": \"Invalid email address\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "login_wrong_password",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123457\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/login",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "login"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "login_wrong_password",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -1003,71 +1072,71 @@
                   ]
                 }
               },
-              "status": "UNAUTHORIZED",
-              "code": 401,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:08:49 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "79"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "login_wrong_password",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"Hamdy@gmail.com\",\r\n    \"password\": \"123457\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/login",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "UNAUTHORIZED",
+                  "code": 401,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:08:49 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "79"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"INVALID_CREDENTIALS\",\n        \"message\": \"Invalid email or password\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_CREDENTIALS\",\n        \"message\": \"Invalid email or password\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "login_not_found_email",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/login",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "login"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "login_not_found_email",
-              "originalRequest": {
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -1096,71 +1165,71 @@
                   ]
                 }
               },
-              "status": "UNAUTHORIZED",
-              "code": 401,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:10:47 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "79"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "login_not_found_email",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/login",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "UNAUTHORIZED",
+                  "code": 401,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:10:47 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "79"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"INVALID_CREDENTIALS\",\n        \"message\": \"Invalid email or password\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"INVALID_CREDENTIALS\",\n        \"message\": \"Invalid email or password\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "database_down",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/login",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "login"
               ]
-            }
-          },
-          "response": [
+            },
             {
-              "name": "database_down",
-              "originalRequest": {
+              "name": "login_database_down",
+              "request": {
                 "method": "POST",
                 "header": [],
                 "body": {
@@ -1189,242 +1258,85 @@
                   ]
                 }
               },
-              "status": "SERVICE UNAVAILABLE",
-              "code": 503,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:19:50 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "80"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"SERVICE_UNAVAILABLE\",\n        \"message\": \"Database connection failed\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "invalid_method",
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
-          "request": {
-            "method": "GET",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/login",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "login"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "invalid_method",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://127.0.0.1:5004/api/patients/login",
-                  "protocol": "http",
-                  "host": [
-                    "127",
-                    "0",
-                    "0",
-                    "1"
+                  "name": "login_database_down",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"ahmed1@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/login",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:19:50 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "80"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
                   ],
-                  "port": "5004",
-                  "path": [
-                    "api",
-                    "patients",
-                    "login"
-                  ]
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"SERVICE_UNAVAILABLE\",\n        \"message\": \"Database connection failed\"\n    }\n}"
                 }
-              },
-              "status": "METHOD NOT ALLOWED",
-              "code": 405,
-              "_postman_previewlanguage": "Text",
-              "header": [
-                {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:43:43 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "101"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"METHOD_NOT_ALLOWED\",\n        \"message\": \"The HTTP method is not allowed for this endpoint\"\n    }\n}"
+              ]
             }
           ]
         },
         {
-          "name": "endpoint_not_found",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/logi",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "logi"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "endpoint_not_found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://127.0.0.1:5004/api/patients/logi",
-                  "protocol": "http",
-                  "host": [
-                    "127",
-                    "0",
-                    "0",
-                    "1"
-                  ],
-                  "port": "5004",
-                  "path": [
-                    "api",
-                    "patients",
-                    "logi"
-                  ]
-                }
-              },
-              "status": "NOT FOUND",
-              "code": 404,
-              "_postman_previewlanguage": "Text",
-              "header": [
-                {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:45:07 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "80"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"The requested endpoint was not found\"\n    }\n}"
-            }
-          ]
-        },
-        {
-          "name": "patient_found",
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
-          "request": {
-            "method": "GET",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}"
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/4",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "4"
-              ]
-            }
-          },
-          "response": [
+          "name": "Endpoint: /api/patients/{patient_id}",
+          "item": [
             {
               "name": "patient_found",
-              "originalRequest": {
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}"
+                },
                 "url": {
                   "raw": "http://127.0.0.1:5004/api/patients/4",
                   "protocol": "http",
@@ -1442,62 +1354,62 @@
                   ]
                 }
               },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:53:33 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "136"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "patient_found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/4",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:53:33 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "136"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"Hamdy@gmail.com\",\n    \"insurance_plan_code\": null,\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4,\n    \"phone\": \"01012345678\"\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"completed_visits\": 0,\n    \"email\": \"Hamdy@gmail.com\",\n    \"insurance_plan_code\": null,\n    \"name\": \"Hamdy Mohamed\",\n    \"patient_id\": 4,\n    \"phone\": \"01012345678\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "patient_not_found",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/3",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "3"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "patient_not_found",
-              "originalRequest": {
+              "request": {
                 "method": "GET",
                 "header": [],
                 "url": {
@@ -1517,63 +1429,142 @@
                   ]
                 }
               },
-              "status": "NOT FOUND",
-              "code": 404,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 17:55:23 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "61"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "patient_not_found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/3",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "3"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:55:23 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "61"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Patient not found\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Patient not found\"\n    }\n}"
+              ]
+            },
+            {
+              "name": "patient_database_down",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/4",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "4"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "patient_database_down",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/4",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 18 Dec 2026 18:20:41 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "80"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Database connection failed\"\n  }\n}"
+                }
+              ]
             }
           ]
         },
         {
-          "name": "visit_for_found_patient",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/4/visits",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "4",
-                "visits"
-              ]
-            }
-          },
-          "response": [
+          "name": "Endpoint: /api/patients/{patient_id}/visits",
+          "item": [
             {
               "name": "visit_for_found_patient",
-              "originalRequest": {
+              "request": {
                 "method": "PUT",
                 "header": [],
                 "url": {
@@ -1594,63 +1585,63 @@
                   ]
                 }
               },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 18:01:46 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "65"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "visit_for_found_patient",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/4/visits",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "4",
+                        "visits"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 18:01:46 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "65"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Patient visits updated successfully\",\n    \"patient_id\": 4\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"message\": \"Patient visits updated successfully\",\n    \"patient_id\": 4\n}"
-            }
-          ]
-        },
-        {
-          "name": "visit_for_not_found",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "http://127.0.0.1:5004/api/patients/3/visits",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "api",
-                "patients",
-                "3",
-                "visits"
               ]
-            }
-          },
-          "response": [
+            },
             {
               "name": "visit_for_not_found",
-              "originalRequest": {
+              "request": {
                 "method": "PUT",
                 "header": [],
                 "url": {
@@ -1671,60 +1662,535 @@
                   ]
                 }
               },
-              "status": "NOT FOUND",
-              "code": 404,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 18:02:30 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "61"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "visit_for_not_found",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/3/visits",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "3",
+                        "visits"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 18:02:30 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "61"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Patient not found\"\n    }\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Patient not found\"\n    }\n}"
+              ]
+            },
+            {
+              "name": "visit_database_down",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/3/visits",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "3",
+                    "visits"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "visit_database_down",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/3/visits",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "3",
+                        "visits"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:47:22 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "79"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Database operation failed\"\n  }\n}"
+                }
+              ]
             }
           ]
         },
         {
-          "name": "health_up",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://127.0.0.1:5004/health",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "5004",
-              "path": [
-                "health"
+          "name": "Endpoint: /api/patients/{patient_id}/appointments",
+          "item": [
+            {
+              "name": "appointments_success",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "4",
+                    "appointments"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "appointments_success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "4",
+                        "appointments"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:30:59 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "154"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointments\": [],\n  \"completed_visits\": 2,\n  \"email\": \"Hamdy@gmail.com\",\n  \"insurance_plan_code\": null,\n  \"name\": \"Hamdy Mohamed\",\n  \"patient_id\": 4,\n  \"phone\": \"01012345678\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "appointments_patient_not_found",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/10/appointments",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "10",
+                    "appointments"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "appointments_patient_not_found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/10/appointments",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "10",
+                        "appointments"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:33:12 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "61"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Patient not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "appointments_success_with_appointment_existence",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/2/appointments",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "2",
+                    "appointments"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "appointments_success_with_appointment_existence",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/2/appointments",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "2",
+                        "appointments"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:38:39 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "257"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointments\": [\n    {\n      \"appointment_id\": 1,\n      \"doctor_id\": 1,\n      \"patient_id\": 2,\n      \"reason\": \"checkup\",\n      \"slot_id\": 1,\n      \"status\": \"CONFIRMED\"\n    }\n  ],\n  \"completed_visits\": 0,\n  \"email\": \"ahmed@gmail.com\",\n  \"insurance_plan_code\": \"GOLD\",\n  \"name\": \"Ahmed Mohamed\",\n  \"patient_id\": 2,\n  \"phone\": \"01012345678\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "appoitments_appointment_down",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "4",
+                    "appointments"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "appoitments_appointment_down",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "4",
+                        "appointments"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:41:58 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "94"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Could not connect to Appointment Service\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "appointments_database_down",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "4",
+                    "appointments"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "appointments_database_down",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/4/appointments",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "4",
+                        "appointments"
+                      ]
+                    }
+                  },
+                  "status": "SERVICE UNAVAILABLE",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 17 Dec 2026 23:44:35 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "80"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Database connection failed\"\n  }\n}"
+                }
               ]
             }
-          },
-          "response": [
+          ]
+        },
+        {
+          "name": "Endpoint: /health",
+          "item": [
             {
               "name": "health_up",
-              "originalRequest": {
+              "request": {
                 "method": "GET",
                 "header": [],
                 "url": {
@@ -1742,33 +2208,232 @@
                   ]
                 }
               },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "Text",
-              "header": [
+              "response": [
                 {
-                  "key": "Server",
-                  "value": "Werkzeug/3.1.9 Python/3.14.5"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sat, 05 Dec 2026 18:04:40 GMT"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "44"
-                },
-                {
-                  "key": "Connection",
-                  "value": "close"
+                  "name": "health_up",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/health",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "health"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.0"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 18 Dec 2026 21:14:15 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "36"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"service\": \"patient\",\n  \"status\": \"UP\"\n}"
                 }
-              ],
-              "cookie": [],
-              "body": "{\n    \"service\": \"Patient Service\",\n    \"status\": \"UP\"\n}"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Other errors",
+          "item": [
+            {
+              "name": "invalid_method",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "invalid_method",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/login",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "METHOD NOT ALLOWED",
+                  "code": 405,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:43:43 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "101"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"METHOD_NOT_ALLOWED\",\n        \"message\": \"The HTTP method is not allowed for this endpoint\"\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "endpoint_not_found",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ahmed@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5004/api/patients/logi",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5004",
+                  "path": [
+                    "api",
+                    "patients",
+                    "logi"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "endpoint_not_found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://127.0.0.1:5004/api/patients/logi",
+                      "protocol": "http",
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "port": "5004",
+                      "path": [
+                        "api",
+                        "patients",
+                        "logi"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "Text",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sat, 05 Dec 2026 17:45:07 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "80"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"The requested endpoint was not found\"\n    }\n}"
+                }
+              ]
             }
           ]
         }
@@ -2668,7 +3333,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Sun, 13 Dec 2026 22:40:58 GMT"
+                  "value": "Tue, 15 Dec 2026 09:00:00 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -2676,7 +3341,7 @@
                 },
                 {
                   "key": "Content-Length",
-                  "value": "528"
+                  "value": "3134"
                 },
                 {
                   "key": "Connection",
@@ -2684,7 +3349,286 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #2 confirmed 2026-12-27 10:00. Pay 159.00 EGP.\",\n    \"notification_id\": 4,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #2 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:00, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 3,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  }\n]"
+              "body": "[\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #4 rescheduled to 2026-12-28 11:00.\",\n    \"notification_id\": 20,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:47:29\",\n    \"type\": \"RESCHEDULED\"\n  },\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #4 rescheduled | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled has been rescheduled to 2026-12-28 at 11:00, room A-101.\",\n    \"notification_id\": 19,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:47:29\",\n    \"type\": \"RESCHEDULED\"\n  },\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #4 confirmed 2026-12-27 10:30. Pay 159.00 EGP.\",\n    \"notification_id\": 18,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:45:38\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 4,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #4 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:30, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 17,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:45:38\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #3 completed (2026-12-27 10:00).\",\n    \"notification_id\": 14,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:39:07\",\n    \"type\": \"COMPLETED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #3 completed | Body: Dear Notification Test Patient, thank you for visiting Dr. Mona Khaled on 2026-12-27 at 10:00, room A-101. Your appointment is marked as completed.\",\n    \"notification_id\": 13,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:39:07\",\n    \"type\": \"COMPLETED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #3 confirmed 2026-12-27 10:00. Pay 159.00 EGP.\",\n    \"notification_id\": 12,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:37:17\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #3 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:00, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 11,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:37:17\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #2 cancelled (2026-12-27 10:00).\",\n    \"notification_id\": 8,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:31:19\",\n    \"type\": \"CANCELLED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #2 cancelled | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled on 2026-12-27 at 10:00, room A-101 has been cancelled.\",\n    \"notification_id\": 7,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-15T10:31:19\",\n    \"type\": \"CANCELLED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"SMS\",\n    \"message\": \"MediBook-19: Appt #2 confirmed 2026-12-27 10:00. Pay 159.00 EGP.\",\n    \"notification_id\": 4,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 2,\n    \"channel\": \"EMAIL\",\n    \"message\": \"Subject: [MediBook-19] Appointment #2 confirmed | Body: Dear Notification Test Patient, your appointment with Dr. Mona Khaled is on 2026-12-27 at 10:00, room A-101. Amount due: 159.00 EGP.\",\n    \"notification_id\": 3,\n    \"patient_id\": 1,\n    \"sent_at\": \"2026-12-14T00:38:18\",\n    \"type\": \"CONFIRMED\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Send Cancelled Success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\": 2,\r\n    \"type\": \"CANCELLED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5005/api/notifications/send",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5005",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Send Cancelled Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\": 2,\r\n    \"type\": \"CANCELLED\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5005/api/notifications/send",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 08:33:52 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "13"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Send Completed Success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\": 3,\r\n    \"type\": \"COMPLETED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5005/api/notifications/send",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5005",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Send Completed Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\": 3,\r\n    \"type\": \"COMPLETED\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5005/api/notifications/send",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 08:41:01 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "13"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notification - Send Rescheduled Success",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\": 4,\r\n    \"type\": \"RESCHEDULED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5005/api/notifications/send",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5005",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notification - Send Rescheduled Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\": 4,\r\n    \"type\": \"RESCHEDULED\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:5005/api/notifications/send",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5005",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "CREATED",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.12.10"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 08:49:22 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "13"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": 2\n}"
             }
           ]
         }
@@ -2693,6 +3637,1261 @@
     {
       "name": "appointment",
       "item": [
+        {
+          "name": "Appointmet_Phase3",
+          "item": [
+            {
+              "name": "CancelAppointment_Success",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CancelAppointment_Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/cancel",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "cancel"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:27:27 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointment_id\": 1,\n  \"doctor_id\": 1,\n  \"notification\": \"SENT\",\n  \"patient_id\": 1,\n  \"reason\": \"checkup-test\",\n  \"slot_id\": 1,\n  \"status\": \"CANCELLED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "CancelAppointment_ApptNotFound404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/999/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "999",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CancelAppointment_ApptNotFound404",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/999/cancel",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "999",
+                        "cancel"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:04:08 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "69"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Appointment 999 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CancelAppointment_Conflict409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CancelAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/cancel",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "cancel"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:33:45 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "121"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"only CONFIRMED appointments can be cancelled (current status: CANCELLED)\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CompleteAppointment_Conflict409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/2/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "2",
+                    "complete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CompleteAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:46:44 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "121"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"only CONFIRMED appointments can be completed (current status: CANCELLED)\"\n  }\n}"
+                },
+                {
+                  "name": "CompleteAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/2/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "2",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:48:12 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "121"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"only CONFIRMED appointments can be completed (current status: COMPLETED)\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "CompleteAppointment_Success",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/2/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "2",
+                    "complete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CompleteAppointment_Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/2/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "2",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:47:39 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointment_id\": 2,\n  \"doctor_id\": 1,\n  \"notification\": \"SENT\",\n  \"patient_id\": 1,\n  \"reason\": \"checkup-test\",\n  \"slot_id\": 1,\n  \"status\": \"COMPLETED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "CompleteAppointment_NotFound404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/999/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "999",
+                    "complete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "CompleteAppointment_NotFound404",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/999/complete",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "999",
+                        "complete"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 15:50:24 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "69"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Appointment 999 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_Success",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:53:50 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointment_id\": 1,\n  \"doctor_id\": 1,\n  \"notification\": \"SENT\",\n  \"patient_id\": 1,\n  \"reason\": \"checkup-test\",\n  \"slot_id\": 2,\n  \"status\": \"CONFIRMED\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_ValidationError400",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_ValidationError400",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:55:32 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "97"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"new_slot_id is the same as the current slot id\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_ApptNotFound404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/999/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "999",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_ApptNotFound404",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/999/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "999",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:57:11 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "69"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Appointment 999 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_SlotReserved409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_Conflict409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:58:24 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "77"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"SLOT_NOT_AVAILABLE\",\n    \"message\": \"Slot 3 is already booked\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_CancelledAppt409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_CancelledAppt409",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 3\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "CONFLICT",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 19:59:36 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "119"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"INVALID_STATUS\",\n    \"message\": \"Only CONFIRMED appointments can rescheduled (current status CANCELLED)\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "RescheduleAppointment_DifferentDoctor400",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "reschedule"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "RescheduleAppointment_DifferentDoctor400",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"new_slot_id\": 5\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments/1/reschedule",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "reschedule"
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:10:11 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "84"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Slot 5 doesn't belong to doctor 1\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "DoctorAppointmentsByDate_Success",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments?doctor_id=1&date=2026-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "doctor_id",
+                      "value": "1"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "DoctorAppointmentsByDate_Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments?doctor_id=1&date=2026-12-27",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments"
+                      ],
+                      "query": [
+                        {
+                          "key": "doctor_id",
+                          "value": "1"
+                        },
+                        {
+                          "key": "date",
+                          "value": "2026-12-27"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:41:26 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "362"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"appointment_id\": 4,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"patient_name\": \"Ahmed Mohamed\",\n    \"reason\": \"checkup\",\n    \"slot_date\": \"2026-12-27\",\n    \"slot_id\": 4,\n    \"start_time\": \"10:00\",\n    \"status\": \"CONFIRMED\"\n  },\n  {\n    \"appointment_id\": 3,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"patient_name\": \"Ahmed Mohamed\",\n    \"reason\": \"checkup 2\",\n    \"slot_date\": \"2026-12-27\",\n    \"slot_id\": 3,\n    \"start_time\": \"10:30\",\n    \"status\": \"CONFIRMED\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "DoctorAppointmentsByDate_DocNotFound404",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments?doctor_id=99&date=2026-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "doctor_id",
+                      "value": "99"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "DoctorAppointmentsByDate_DocNotFound404",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "status": "NOT FOUND",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:44:50 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "63"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Doctor 99 not found\"\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "DoctorAppointmentsByDate_InvalidDate400",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5001/api/appointments?doctor_id=99&date=26-12-27",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5001",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "doctor_id",
+                      "value": "99"
+                    },
+                    {
+                      "key": "date",
+                      "value": "26-12-27"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "DoctorAppointmentsByDate_InvalidDate400",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:5001/api/appointments?doctor_id=99&date=26-12-27",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5001",
+                      "path": [
+                        "api",
+                        "appointments"
+                      ],
+                      "query": [
+                        {
+                          "key": "doctor_id",
+                          "value": "99"
+                        },
+                        {
+                          "key": "date",
+                          "value": "26-12-27"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "BAD REQUEST",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Server",
+                      "value": "Werkzeug/3.1.9 Python/3.13.3"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 14 Dec 2026 20:47:30 GMT"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"date is required and must be YYYY-MM-DD\"\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
         {
           "name": "Appointment_Health",
           "request": {
@@ -5733,7 +7932,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5762,7 +7961,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
+                  "raw": "{\"appointment_id\": 101, \"patient_id\": 1, \"doctor_id\": 1}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5793,7 +7992,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Mon, 14 Dec 2026 16:13:24 GMT"
+                  "value": "Sun, 13 Dec 2026 21:22:29 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -5801,7 +8000,7 @@
                 },
                 {
                   "key": "Content-Length",
-                  "value": "263"
+                  "value": "262"
                 },
                 {
                   "key": "Connection",
@@ -5809,7 +8008,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"appointment_id\": 102,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 350,\n  \"doctor_id\": 2,\n  \"insurance_covered\": 175,\n  \"insurance_plan\": \"BASIC\",\n  \"invoice_id\": 52,\n  \"loyalty_discount\": 0,\n  \"patient_id\": 2,\n  \"status\": \"ISSUED\",\n  \"total\": 214\n}"
+              "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"doctor_id\": 1,\n  \"insurance_covered\": 432,\n  \"insurance_plan\": \"GOLD\",\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"ISSUED\",\n  \"total\": 147\n}"
             }
           ]
         },
@@ -5820,7 +8019,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 9999}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5849,7 +8048,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"appointment_id\": 102, \"patient_id\": 2, \"doctor_id\": 2}",
+                  "raw": "{\"appointment_id\": 101, \"patient_id\": 1, \"doctor_id\": 1}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5880,7 +8079,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Mon, 14 Dec 2026 16:14:19 GMT"
+                  "value": "Sun, 13 Dec 2026 21:26:01 GMT"
                 },
                 {
                   "key": "Content-Type",
@@ -5896,7 +8095,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"INVOICE_EXISTS\",\n    \"message\": \"Appointment 102 already has an invoice\"\n  }\n}"
+              "body": "{\n  \"error\": {\n    \"code\": \"INVOICE_EXISTS\",\n    \"message\": \"Appointment 101 already has an invoice\"\n  }\n}"
             }
           ]
         },
@@ -6043,6 +8242,351 @@
               "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"created_at\": \"2026-12-13 23:22:29\",\n  \"insurance_covered\": 432,\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"ISSUED\",\n  \"total\": 147\n}"
             }
           ]
+        },
+        {
+          "name": "quote wrong type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": \"abc\", \"doctor_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "quote wrong type",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": \"abc\", \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:50:16 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "126"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"'patient_id' is required and must be a positive integer\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "invoice missing field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 1}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "invoice missing field",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 1, \"doctor_id\": 1}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:51:14 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "130"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"'appointment_id' is required and must be a positive integer\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "mysql stop",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices/9999/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "9999",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "mysql stop",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "SERVICE UNAVAILABLE",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:53:18 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "97"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Database is unavailable\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "stop patient service",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "stop patient service",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 1, \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "SERVICE UNAVAILABLE",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:59:16 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "104"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Patient service is unavailable\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "cancel not existed appointment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
         }
       ]
     },

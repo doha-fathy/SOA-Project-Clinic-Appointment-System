@@ -5,6 +5,7 @@ import requests
 
 from config import SERVICE_PORT, SERVICE_URLS, CALL_TIMEOUT
 from database import get_connection
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -152,6 +153,9 @@ def get_appointment(appointment_id):
 #======================================================
 @app.route("/api/appointments", methods=["GET"])
 def get_appointments_by_patient():
+    if request.args.get("doctor_id") is not None:      # F1: doctor dashboard
+        return appointments_for_doctor_day()
+    
     raw_app = request.args.get("patient_id")
     try:
         patient_id = int(raw_app)
@@ -298,19 +302,305 @@ def book():
         "notification": notification
     }), 201
 
+# ======================================================
+# Phase 3 helper functions
+# ======================================================
+def transition_status(appointment_id, from_status, to_status):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE appointments SET status = %s WHERE appointment_id = %s AND status = %s",
+            (to_status, appointment_id, from_status)
+        )
+        conn.commit()
+        return cursor.rowcount == 1
+    finally:
+        conn.close()
+
+def reserve_slot(slot_id):
+    try:
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/reserve")
+        return status == 200
+    except ServiceUnavailableError:
+        return False
+
+# ======================================================
+# PUT /api/appointments/{id}/cancel 
+# ======================================================
+@app.route("/api/appointments/<int:appointment_id>/cancel", methods = ["PUT"])
+def cancel_appointment(appointment_id):
+    # --- 1. laod + check status ---
+    appt = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if appt is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    if appt["status"] != "CONFIRMED":
+        return error_response(409, "INVALID_STATUS" , f"only CONFIRMED appointments can be cancelled (current status: {appt['status']})")
+    slot_id = appt["slot_id"]
+
+
+    # --- 2.set cancelled  ---
+    if not transition_status(appointment_id, "CONFIRMED", "CANCELLED"):
+        return error_response(409, "INVALID_STATUS" , "Appointment is no longer CONFIRMED")
+
+    
+    # --- 3. release the slot ---
+    try: 
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{slot_id}/release")
+        if status >= 500:
+            raise ServiceUnavailableError("doctor")
+        if status != 200:
+            app.logger.warning(f"Release of slot {slot_id} returned {status} while cancelling {appointment_id}")
+    except ServiceUnavailableError:
+        # if slot release fails undo cancellation and keep status = booked
+        transition_status(appointment_id, "CANCELLED" , "CONFIRMED")
+        raise
+
+
+    # --- 4. cancel invoice ---
+    try:
+        status,_ = call_service("PUT", "billing", f"/api/billing/invoices/{appointment_id}/cancel")
+        if status >= 500:
+            raise ServiceUnavailableError("billing")
+    except ServiceUnavailableError:
+        if reserve_slot(slot_id):
+            transition_status(appointment_id, "CANCELLED", "CONFIRMED")
+        else:
+            app.logger.error(f"Appointment {appointment_id} cancelled but its incoice isn't"
+                             f"cancelled and slot {slot_id} could not be reserved. Fix manually")
+
+            send_notification(appointment_id, "CANCELLED")
+            return jsonify({**format_appointment(
+                fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))),
+                "notification": "SENT"}), 200
+        raise
+
+    # --- 5. notify (if failed it doesn't undo cancellation) ---
+    notification = send_notification(appointment_id, "CANCELLED")
+
+
+    # --- 6. return updates appointment ---
+    updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    return jsonify({**format_appointment(updated), "notification": notification}), 200
+
+
+
+# ======================================================
+# PUT /api/appointments/{id}/complete 
+# ======================================================
+@app.route("/api/appointments/<int:appointment_id>/complete", methods=["PUT"])
+def complete_appoitment(appointment_id):
+    # --- 1. load + check status ---
+    appt = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if appt is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    if appt["status"] != "CONFIRMED":
+        return error_response(409, "INVALID_STATUS" , f"only CONFIRMED appointments can be completed (current status: {appt['status']})")
+    
+    
+    # --- 2. set COMPLETED ---
+    if not transition_status(appointment_id, "CONFIRMED", "COMPLETED"):
+            return error_response(409, "INVALID_STATUS" , "Appointment is no longer CONFIRMED")
+
+    
+    # --- 3. add one completed visit to patient (for loyality discount) ---
+    try:
+        status,_ = call_service("PUT", "patient", f"/api/patients/{appt['patient_id']}/visits")
+        if status >= 500:
+            raise ServiceUnavailableError("patient")
+        if status == 404:
+            transition_status(appointment_id,"COMPLETED","CONFIRMED")
+            return error_response(404, "NOT_FOUND", f"Patient {appt['patient_id']} not found")
+        if status != 200:
+            raise ServiceUnavailableError("patient")
+    except ServiceUnavailableError:
+        # if failed undo change
+        transition_status(appointment_id,"COMPLETED","CONFIRMED")
+        raise
+
+    # --- 4. notify ---
+    notification = send_notification(appointment_id, "COMPLETED")
+
+    # --- 5. return 200 ---
+    updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    return jsonify({**format_appointment(updated), "notification": notification}), 200
+
+# ======================================================
+# Rescheule endpoint
+# ======================================================
+def move_to_slot(appointment_id, old_slot_id, new_slot_id):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE appointments SET slot_id = %s "
+            "WHERE appointment_id = %s AND status = 'CONFIRMED' AND slot_id = %s",
+            (new_slot_id, appointment_id, old_slot_id)
+        )
+        conn.commit()
+        return cursor.rowcount == 1
+    finally:
+        conn.close()
+
+
+
+# ======================================================
+# PUT /api/appointments/{id}/reschedule
+# ======================================================
+@app.route("/api/appointments/<int:appointment_id>/reschedule", methods=["PUT"])
+def reschedule(appointment_id):
+    # --- 1. validate request body ---
+    data = request.get_json(silent= True)
+    if not isinstance(data, dict):
+        return error_response(400, "VALIDATION_ERROR", "Invalid JSON body")
+    new_slot_id  = data.get("new_slot_id")
+    if not is_positive_int(new_slot_id):
+        return error_response(400, "VALIDATION_ERROR", "new_slot_id must be a positive integer")
+
+
+    # --- 2. load the appointment (must exist with status = CONFIRMED) ---
+    appt = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    if appt is None:
+        return error_response(404, "NOT_FOUND", f"Appointment {appointment_id} not found")
+    if appt["status"] != "CONFIRMED":
+        return error_response(409, "INVALID_STATUS", f"Only CONFIRMED appointments can rescheduled (current status {appt['status']})")
+
+    old_slot_id =  appt["slot_id"]
+    if new_slot_id == old_slot_id:
+        return error_response (400, "VALIDATION_ERROR", "new_slot_id is the same as the current slot id")
+
+
+
+    # --- 3. the new slot must exist and belong to the same doctor ---
+    status, new_slot = call_service("GET", "doctor", f"/api/slots/{new_slot_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Slot {new_slot_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+    if new_slot.get("doctor_id") != appt["doctor_id"]:
+        return error_response(400, "VALIDATION_ERROR", f"Slot {new_slot_id} doesn't belong to doctor {appt['doctor_id']}")
+
+
+    # --- 4. reserve the new slot first ---
+    status, _ = call_service("PUT", "doctor", f"/api/slots/{new_slot_id}/reserve")
+    if status == 409:
+        return error_response(409, "SLOT_NOT_AVAILABLE", f"Slot {new_slot_id} is already booked")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Slot {new_slot_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+
+    # from here the new slot is reserved and any failure must roll back (release slot)
+
+
+    # --- 5. release the old slot (409 means it's already available) ---
+    try:
+        status, _ = call_service("PUT", "doctor", f"/api/slots/{old_slot_id}/release")
+        if status >= 500:
+            raise ServiceUnavailableError("doctor")
+        if status != 200:
+            app.logger.warning(f"Release of old slot {old_slot_id} returned {status}"
+                               f"while rescheduling {appointment_id}")
+    except ServiceUnavailableError:
+        release_slot(new_slot_id) # undo step 4 (reservation)
+        raise
+
+    # --- 6. point the appointment at the new slot (only if it's still CONFIRMED on the old slot) ---
+    try: 
+        moved  =move_to_slot(appointment_id, old_slot_id, new_slot_id)
+
+    # if failed put both slots back as they were
+    except mysql.connector.Error:
+        reserve_slot(old_slot_id)
+        release_slot(new_slot_id)
+        raise
+
+    if not moved: # another cancel/reschedule happened at the same time (release new slot)
+        release_slot(new_slot_id)
+        return error_response(409, "INVALID_STATUS", "Appointment is no longer CONFIRMED on its original slot")
+
+
+    # --- 7. notify patient ---
+    notification = send_notification(appointment_id, "RESCHEDULED")
+
+    # --- 8. return the updates appointment (invoice is the same) ---
+    updated = fetch_one("SELECT * FROM appointments WHERE appointment_id = %s", (appointment_id,))
+    return jsonify({**format_appointment(updated), "notification": notification}), 200
+
+
+# ======================================================
+# F1: GET /api/appointments?doctor_id=1&date=2026-12-27
+# (called from get_appointments_by_patient)
+# ======================================================
+def appointments_for_doctor_day():
+    # --- 1. validate doctor_id and date ---
+    try:
+        doctor_id = int(request.args.get("doctor_id"))
+    except(ValueError, TypeError):
+        return error_response(400,"VALIDATION_ERROR", "Invalid dcotor_id parameter")
+    if doctor_id <= 0:
+        return error_response(400, "VALIDATION_ERROR", "doctor_id must be a positive integer")
+
+    try:
+        day = datetime.strptime(request.args.get("date"), "%Y-%m-%d").date().isoformat()
+    except (ValueError, TypeError):
+        return error_response(400, "VALIDATION_ERROR", "date is required and must be YYYY-MM-DD")
+
+    # --- 2. doctor must exist ---
+    status, _ = call_service("GET", "doctor", f"/api/doctors/{doctor_id}")
+    if status == 404:
+        return error_response(404, "NOT_FOUND", f"Doctor {doctor_id} not found")
+    if status != 200:
+        raise ServiceUnavailableError("doctor")
+
+    # --- 3. get doctor's appointments ---
+    rows = fetch_all(
+        "SELECT * FROM appointments WHERE doctor_id = %s ORDER BY appointment_id",
+        (doctor_id,)
+    )
+
+    slot_cache = {}
+    patient_cache = {}
+    result = []
+
+    for row in rows:
+        slot_id = row["slot_id"]
+        if slot_id not in slot_cache:
+            status, slot = call_service("GET", "doctor", f"/api/slots/{slot_id}")
+            if status == 404:
+                slot_cache[slot_id] = None
+            elif status != 200:
+                raise ServiceUnavailableError("doctor")
+            else:
+                slot_cache[slot_id] = slot
+        slot = slot_cache[slot_id]
 
 
 
 
+        # --- 4. keep only appointments whose slot is on the requested date ---
+        if slot is None or slot.get("slot_date") != day:
+            continue
 
+        patient_id = row["patient_id"]
+        if patient_id not in patient_cache:
+            status, patient = call_service("GET", "patient", f"/api/patients/{patient_id}")
+            if status == 200:
+                    patient_cache[patient_id] = patient.get("name")
+            elif status == 404:
+                patient_cache[patient_id] = None
+            else:
+                raise ServiceUnavailableError("patient")
 
-
-
-
-
-
-
-
+        item = format_appointment(row)
+        item["patient_name"] = patient_cache[patient_id]
+        item["slot_date"] = slot.get("slot_date")
+        item["start_time"] = slot.get("start_time")
+        result.append(item)
+    
+    # --- 5. order by date earliest first ---
+    result.sort(key=lambda a: (a["start_time"], a["appointment_id"]))
+    return jsonify(result), 200
 
 
 

@@ -16,6 +16,7 @@ DB_CONFIG = {
     "user": "clinic_user",
     "password": "123456",
     "database": "clinic_system",
+    "connection_timeout": 1
 }
 
 # ===== Other services =====

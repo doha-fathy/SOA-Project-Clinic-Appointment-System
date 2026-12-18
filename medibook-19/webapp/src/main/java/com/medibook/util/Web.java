@@ -1,5 +1,6 @@
 package com.medibook.util;
 
+import com.medibook.config.Config;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -8,6 +9,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 public final class Web {
     private Web() {}
@@ -46,5 +48,24 @@ public final class Web {
 
     public static String enc(String s) {
         return URLEncoder.encode(s, StandardCharsets.UTF_8);
+    }
+
+    public static Integer asInt(Object o) {
+        return o instanceof Number ? ((Number) o).intValue() : null;
+    }
+
+    public static Map<String, Object> loadOwnAppointment(HttpServletRequest req, HttpServletResponse resp,
+                                                         int appointmentId) throws ServletException, IOException {
+        ApiResponse a = ApiClient.get(Config.appointmentUrl() + "/api/appointments/" + appointmentId);
+        if (!a.isOk()) {
+            showError(req, resp, a);
+            return null;
+        }
+        Integer owner = asInt(a.map().get("patient_id"));
+        if (owner == null || owner.intValue() != patientId(req)) {
+            showError(req, resp, 404, "Appointment not found.");
+            return null;
+        }
+        return a.map();
     }
 }

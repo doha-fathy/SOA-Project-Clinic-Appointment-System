@@ -10,19 +10,20 @@ The system consists of five independent RESTful microservices and a JSP/Servlet 
 
 ## Team Members & Responsibilities
 
-| Team Member | University ID | Responsibility |
-|---|---|---|
-| Doha Fathy Refaey Khodary | 20230197 | Doctor & Schedule Service |
-| Raneem Tamer Ahmed | 20230139 | Billing Service |
-| Mariam Abdelrahman Youssef | 20230394 | Appointment Service |
-| Hamdy Mohamed Hamdy | 20230126 | Patient Service |
-| Abdulla Ahmed Abdulla | 20230224 | Notification Service |
-| Malak Hussein Mohammed | 20230415 | JSP Web Application |
+| Team Member                | University ID | Responsibility            |
+| -------------------------- | ------------- | ------------------------- |
+| Doha Fathy Refaey Khodary  | 20230197      | Doctor & Schedule Service |
+| Raneem Tamer Ahmed         | 20230139      | Billing Service           |
+| Mariam Abdelrahman Youssef | 20230394      | Appointment Service       |
+| Hamdy Mohamed Hamdy        | 20230126      | Patient Service           |
+| Abdulla Ahmed Abdulla      | 20230224      | Notification Service      |
+| Malak Hussein Mohammed     | 20230415      | JSP Web Application       |
 
 ## Technologies Used
 
 - Python 3 & Flask
 - MySQL
+- `mysql-connector-python` with direct SQL queries (raw SQL) for database access
 - Java (JSP / Servlets)
 - Apache Tomcat 10
 - REST APIs (JSON)
@@ -51,7 +52,7 @@ medibook-19/
 │   │   ├── config.py
 │   │   └── requirements.txt
 │   │
-│   ├── billing/           (Port 5003)
+│   ├── Billing/           (Port 5003)
 │   │   ├── app.py
 │   │   ├── config.py
 │   │   └── requirements.txt
@@ -107,7 +108,7 @@ python app.py
 **Billing Service (Port 5003)**
 
 ```bash
-cd services/billing
+cd services/Billing
 pip install -r requirements.txt
 python app.py
 ```
