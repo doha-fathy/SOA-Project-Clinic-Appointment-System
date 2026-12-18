@@ -464,7 +464,7 @@ def get_patient_appointments(patient_id):
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({
-        "service": "Patient Service",
+        "service": "patient",
         "status": "UP"
     }), 200
 

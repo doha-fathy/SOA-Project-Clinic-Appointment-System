@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "77a07014-2479-48f5-8a7b-6ff8aef82926",
+    "_postman_id": "a526d667-970f-44d2-bf3e-8b68a7c4056a",
     "name": "medibook-19",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "54242566",
-    "_collection_link": "https://go.postman.co/collection/54242566-77a07014-2479-48f5-8a7b-6ff8aef82926?source=collection_link"
+    "_exporter_id": "54106834",
+    "_collection_link": "https://go.postman.co/collection/54106834-a526d667-970f-44d2-bf3e-8b68a7c4056a?source=collection_link"
   },
   "item": [
     {
@@ -2231,15 +2231,15 @@
                   },
                   "status": "OK",
                   "code": 200,
-                  "_postman_previewlanguage": "Text",
+                  "_postman_previewlanguage": "json",
                   "header": [
                     {
                       "key": "Server",
-                      "value": "Werkzeug/3.1.9 Python/3.14.5"
+                      "value": "Werkzeug/3.1.9 Python/3.13.0"
                     },
                     {
                       "key": "Date",
-                      "value": "Sat, 05 Dec 2026 18:04:40 GMT"
+                      "value": "Fri, 18 Dec 2026 21:14:15 GMT"
                     },
                     {
                       "key": "Content-Type",
@@ -2247,7 +2247,7 @@
                     },
                     {
                       "key": "Content-Length",
-                      "value": "44"
+                      "value": "36"
                     },
                     {
                       "key": "Connection",
@@ -2255,7 +2255,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n    \"service\": \"Patient Service\",\n    \"status\": \"UP\"\n}"
+                  "body": "{\n  \"service\": \"patient\",\n  \"status\": \"UP\"\n}"
                 }
               ]
             }
@@ -8242,6 +8242,351 @@
               "body": "{\n  \"appointment_id\": 101,\n  \"booking_fee\": 39,\n  \"consultation_fee\": 600,\n  \"created_at\": \"2026-12-13 23:22:29\",\n  \"insurance_covered\": 432,\n  \"invoice_id\": 1,\n  \"loyalty_discount\": 60,\n  \"patient_id\": 1,\n  \"status\": \"ISSUED\",\n  \"total\": 147\n}"
             }
           ]
+        },
+        {
+          "name": "quote wrong type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": \"abc\", \"doctor_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "quote wrong type",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": \"abc\", \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:50:16 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "126"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"'patient_id' is required and must be a positive integer\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "invoice missing field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 1}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "invoice missing field",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 1, \"doctor_id\": 1}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "BAD REQUEST",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:51:14 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "130"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"'appointment_id' is required and must be a positive integer\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "mysql stop",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5003/api/billing/invoices/9999/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "9999",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "mysql stop",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/invoices/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "SERVICE UNAVAILABLE",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:53:18 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "97"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Database is unavailable\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "stop patient service",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patient_id\": 1, \"doctor_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5003/api/billing/quote",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5003",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "stop patient service",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"patient_id\": 1, \"doctor_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5003/api/billing/quote",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5003",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "SERVICE UNAVAILABLE",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "Werkzeug/3.1.9 Python/3.13.3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 20:59:16 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "104"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"SERVICE_UNAVAILABLE\",\n    \"message\": \"Patient service is unavailable\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "cancel not existed appointment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
         }
       ]
     }

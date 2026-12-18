@@ -19,4 +19,4 @@ INSERT INTO insurance_plans (plan_code, plan_name, coverage_percent,
 max_coverage) VALUES
 ('BASIC', 'Basic Health',50.00, 200.00),
 ('GOLD',  'Gold Care', 80.00, 500.00),
-('STAFF', 'University Staff', 100.00, 300.00)
+('STAFF', 'University Staff', 100.00, 300.00);
