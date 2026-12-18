@@ -8258,7 +8258,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5003/api/billing/quote",
+              "raw": "http://localhost:5003/api/billing/invoices",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -8267,7 +8267,7 @@
               "path": [
                 "api",
                 "billing",
-                "quote"
+                "invoices"
               ]
             }
           },
@@ -8589,6 +8589,28 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
     }
   ]
 }
